@@ -279,7 +279,7 @@ export default function AdminAccountsPage() {
         </p>
       )}
 
-      <Card className="border border-zinc-200 bg-white shadow-sm dark:border-border dark:bg-card">
+      <Card className="border border-zinc-200 bg-white dark:border-border dark:bg-card">
         <CardHeader>
           <CardTitle className="text-base">Lista de cuentas</CardTitle>
           <CardDescription>

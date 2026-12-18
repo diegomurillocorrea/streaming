@@ -142,7 +142,7 @@ export default function BankAccountsSharePage() {
 
             return (
               <li key={row.id_bank_account} className="min-w-0">
-                <Card className="flex h-full flex-col border border-zinc-200 bg-white shadow-sm dark:border-border dark:bg-card">
+                <Card className="flex h-full flex-col border border-zinc-200 bg-white dark:border-border dark:bg-card">
                   <CardHeader className="pb-2">
                     <CardTitle className="text-base text-zinc-900 dark:text-foreground">
                       {row.bank_name}

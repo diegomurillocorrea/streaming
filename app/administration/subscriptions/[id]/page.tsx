@@ -366,7 +366,7 @@ export default async function AccountSubscriptionsPage({
       </header>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Card className="border border-zinc-200 bg-white shadow-sm dark:border-border dark:bg-card">
+        <Card className="border border-zinc-200 bg-white dark:border-border dark:bg-card">
           <CardHeader className="pb-2">
             <CardTitle className="text-base text-zinc-900 dark:text-foreground">
               Credenciales
@@ -416,7 +416,7 @@ export default async function AccountSubscriptionsPage({
           </CardContent>
         </Card>
 
-        <Card className="border border-zinc-200 bg-white shadow-sm dark:border-border dark:bg-card">
+        <Card className="border border-zinc-200 bg-white dark:border-border dark:bg-card">
           <CardHeader className="pb-2">
             <CardTitle className="text-base text-zinc-900 dark:text-foreground">
               Facturación

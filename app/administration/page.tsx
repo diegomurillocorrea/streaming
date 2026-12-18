@@ -646,7 +646,7 @@ export default function AdministrationDashboardPage() {
           {STAT_CONFIG.map(({ key, label, icon: Icon }) => (
             <Card
               key={key}
-              className="border-zinc-200/80 shadow-sm dark:border-zinc-800"
+              className="border-zinc-200/80 dark:border-zinc-800"
             >
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">

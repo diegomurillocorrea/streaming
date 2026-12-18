@@ -272,7 +272,7 @@ export default function CompaniesAdminPage() {
                 <p className="text-sm text-red-600 dark:text-red-400">{globalError}</p>
             )}
 
-            <Card className="border border-zinc-200 bg-white shadow-sm dark:border-border dark:bg-card">
+            <Card className="border border-zinc-200 bg-white dark:border-border dark:bg-card">
                 <CardHeader>
                     <CardTitle className="text-base">Lista de empresas</CardTitle>
                     <CardDescription>

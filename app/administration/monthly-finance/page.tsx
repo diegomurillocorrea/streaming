@@ -398,7 +398,7 @@ export default function MonthlyFinancePage() {
         </h2>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Card className="border-zinc-200/80 shadow-sm dark:border-zinc-800">
+          <Card className="border-zinc-200/80 dark:border-zinc-800">
             <CardHeader className="pb-2">
               <CardDescription className="text-xs font-medium uppercase tracking-wide">
                 Cobrado (registrado)
@@ -413,7 +413,7 @@ export default function MonthlyFinancePage() {
             </CardHeader>
           </Card>
 
-          <Card className="border-zinc-200/80 shadow-sm dark:border-zinc-800">
+          <Card className="border-zinc-200/80 dark:border-zinc-800">
             <CardHeader className="pb-2">
               <CardDescription className="text-xs font-medium uppercase tracking-wide">
                 Costo membresías
@@ -433,7 +433,7 @@ export default function MonthlyFinancePage() {
           </Card>
 
           <Card
-            className={`border-zinc-200/80 shadow-sm dark:border-zinc-800 sm:col-span-2 lg:col-span-1 ${
+            className={`border-zinc-200/80 dark:border-zinc-800 sm:col-span-2 lg:col-span-1 ${
               !isLoadingUi && netResult >= 0
                 ? "ring-1 ring-emerald-200/80 dark:ring-emerald-900/50"
                 : !isLoadingUi
@@ -482,7 +482,7 @@ export default function MonthlyFinancePage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Card className="border-zinc-200/80 shadow-sm dark:border-zinc-800">
+          <Card className="border-zinc-200/80 dark:border-zinc-800">
             <CardHeader className="pb-2">
               <CardDescription className="text-xs font-medium uppercase tracking-wide">
                 Clientes pagados
@@ -501,7 +501,7 @@ export default function MonthlyFinancePage() {
             </CardHeader>
           </Card>
 
-          <Card className="border-zinc-200/80 shadow-sm dark:border-zinc-800">
+          <Card className="border-zinc-200/80 dark:border-zinc-800">
             <CardHeader className="pb-2">
               <CardDescription className="text-xs font-medium uppercase tracking-wide">
                 Clientes pendientes
@@ -520,7 +520,7 @@ export default function MonthlyFinancePage() {
             </CardHeader>
           </Card>
 
-          <Card className="border-zinc-200/80 shadow-sm dark:border-zinc-800">
+          <Card className="border-zinc-200/80 dark:border-zinc-800">
             <CardHeader className="pb-2">
               <CardDescription className="text-xs font-medium uppercase tracking-wide">
                 Si todos pagaran
@@ -539,7 +539,7 @@ export default function MonthlyFinancePage() {
             </CardHeader>
           </Card>
 
-          <Card className="border-zinc-200/80 shadow-sm dark:border-zinc-800">
+          <Card className="border-zinc-200/80 dark:border-zinc-800">
             <CardHeader className="pb-2">
               <CardDescription className="text-xs font-medium uppercase tracking-wide">
                 Cuentas nuevas

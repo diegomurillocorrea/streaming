@@ -49,6 +49,8 @@
   --color-pop-500: #FF5DA2;
   --color-pop-600: #F23D8B;
   --color-ink: #0D0F1F;
+  --color-canvas: var(--canvas);
+  --color-sidebar: var(--sidebar);
   --color-success: #12B76A;
   --color-warning: #F5A524;
 }
@@ -77,6 +79,8 @@
   --border: hsl(232 33% 91%);
   --input: hsl(232 33% 91%);
   --ring: hsl(236 87% 54%);
+  --canvas: #F6F7FC;
+  --sidebar: #0D0F1F;
 }
 
 :root.dark {
@@ -99,6 +103,8 @@
   --border: hsl(233 27% 19%);
   --input: hsl(233 27% 19%);
   --ring: hsl(236 100% 68%);
+  --canvas: #0B0C18;
+  --sidebar: #0D0F1F;
 }
 
 :root.light {
