@@ -14,7 +14,7 @@ type TableScrollAreaProps = {
 export function TableScrollArea({ children, className }: TableScrollAreaProps) {
   return (
     <div className={cn("w-full min-w-0", className)}>
-      <div className="max-h-[min(50vh,28rem)] w-full overflow-y-auto overflow-x-auto rounded-md border border-zinc-200 dark:border-emerald-800">
+      <div className="max-h-[min(50vh,28rem)] w-full overflow-y-auto overflow-x-auto rounded-md border border-zinc-200 dark:border-border">
         {children}
       </div>
     </div>

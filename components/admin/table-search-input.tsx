@@ -34,7 +34,7 @@ export function TableSearchInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-lg border-zinc-200 bg-white pl-9 dark:border-emerald-800 dark:bg-emerald-950/50"
+        className="w-full rounded-lg border-zinc-200 bg-white pl-9 dark:border-border dark:bg-card"
         autoComplete="off"
         aria-label={ariaLabel ?? placeholder}
       />

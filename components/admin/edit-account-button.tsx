@@ -37,7 +37,7 @@ export const EditAccountButton = ({
         variant="outline"
         size="sm"
         onClick={() => setOpen(true)}
-        className="cursor-pointer border-zinc-300 text-zinc-800 hover:bg-zinc-100 dark:border-emerald-600 dark:text-emerald-100 dark:hover:bg-emerald-900/50"
+        className="cursor-pointer border-zinc-300 text-zinc-800 hover:bg-zinc-100 dark:border-brand-600 dark:text-foreground dark:hover:bg-brand-900/50"
         aria-label={`Editar cuenta ${account.account_name ?? account.id_account}`}
       >
         <Pencil className="mr-2 h-4 w-4" aria-hidden />

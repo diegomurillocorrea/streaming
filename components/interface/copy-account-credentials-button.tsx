@@ -21,7 +21,7 @@ export const CopyAccountCredentialsButton = ({
       text={text}
       label="Copiar correo y contraseña"
       ariaLabel="Copiar correo y contraseña de la cuenta al portapapeles"
-      className="mt-2 cursor-pointer border-zinc-300 text-zinc-800 hover:bg-zinc-100 dark:border-emerald-600 dark:text-emerald-100 dark:hover:bg-emerald-900/50"
+      className="mt-2 cursor-pointer border-zinc-300 text-zinc-800 hover:bg-zinc-100 dark:border-brand-600 dark:text-foreground dark:hover:bg-brand-900/50"
     />
   )
 }

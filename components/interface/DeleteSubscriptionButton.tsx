@@ -54,7 +54,7 @@ export function DeleteSubscriptionButton({ subscriptionId }) {
           <Trash2 className="h-4 w-4" aria-hidden />
         </Button>
       </AlertDialogTrigger>
-      <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-700 dark:text-white">
+      <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
         <AlertDialogHeader>
           <AlertDialogTitle>¿Eliminar cliente de esta cuenta?</AlertDialogTitle>
           <AlertDialogDescription>
