@@ -83,15 +83,15 @@ export default function BankAccountsSharePage() {
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-emerald-400">
+        <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-muted-foreground">
           Pagos
         </p>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-emerald-50">
+            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-foreground">
               Datos bancarios
             </h1>
-            <p className="mt-1 max-w-xl text-sm text-zinc-600 dark:text-emerald-200/90">
+            <p className="mt-1 max-w-xl text-sm text-zinc-600 dark:text-muted-foreground">
               Usa los botones para copiar el titular y el número de cuenta y pegarlos en tu app
               bancaria.
             </p>
@@ -100,7 +100,7 @@ export default function BankAccountsSharePage() {
             type="button"
             variant="outline"
             size="icon"
-            className="shrink-0 cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-600 dark:hover:bg-emerald-900/40"
+            className="shrink-0 cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border dark:hover:bg-brand-900/40"
             onClick={() => void loadAccounts()}
             disabled={hasMounted && loading}
             title="Actualizar lista"
@@ -124,11 +124,11 @@ export default function BankAccountsSharePage() {
       )}
 
       {loading ? (
-        <p className="text-center text-sm text-zinc-500 dark:text-emerald-300">
+        <p className="text-center text-sm text-zinc-500 dark:text-muted-foreground">
           Cargando cuentas…
         </p>
       ) : accounts.length === 0 && !errorMessage ? (
-        <p className="text-center text-sm text-zinc-500 dark:text-emerald-300">
+        <p className="text-center text-sm text-zinc-500 dark:text-muted-foreground">
           No hay cuentas con número de cuenta guardado para mostrar.
         </p>
       ) : (
@@ -142,21 +142,21 @@ export default function BankAccountsSharePage() {
 
             return (
               <li key={row.id_bank_account} className="min-w-0">
-                <Card className="flex h-full flex-col border border-zinc-200 bg-white shadow-sm dark:border-emerald-800 dark:bg-emerald-950/40">
+                <Card className="flex h-full flex-col border border-zinc-200 bg-white shadow-sm dark:border-border dark:bg-card">
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-base text-zinc-900 dark:text-emerald-50">
+                    <CardTitle className="text-base text-zinc-900 dark:text-foreground">
                       {row.bank_name}
                     </CardTitle>
-                    <CardDescription className="text-zinc-600 dark:text-emerald-300/90">
+                    <CardDescription className="text-zinc-600 dark:text-muted-foreground">
                       Cuenta para transferencias
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="flex flex-1 flex-col space-y-4">
                     <div className="space-y-1">
-                      <p className="text-xs font-medium uppercase text-zinc-500 dark:text-emerald-400">
+                      <p className="text-xs font-medium uppercase text-zinc-500 dark:text-muted-foreground">
                         Nombre / titular
                       </p>
-                      <p className="break-words font-medium text-zinc-900 dark:text-emerald-50">
+                      <p className="break-words font-medium text-zinc-900 dark:text-foreground">
                         {row.account_name || "—"}
                       </p>
                       <Button
@@ -184,11 +184,11 @@ export default function BankAccountsSharePage() {
                       </Button>
                     </div>
 
-                    <div className="space-y-1 border-t border-zinc-100 pt-4 dark:border-emerald-900/60">
-                      <p className="text-xs font-medium uppercase text-zinc-500 dark:text-emerald-400">
+                    <div className="space-y-1 border-t border-zinc-100 pt-4 dark:border-border">
+                      <p className="text-xs font-medium uppercase text-zinc-500 dark:text-muted-foreground">
                         Número de cuenta
                       </p>
-                      <p className="break-all font-mono text-sm text-zinc-900 dark:text-emerald-50">
+                      <p className="break-all font-mono text-sm text-zinc-900 dark:text-foreground">
                         {row.account_number || "—"}
                       </p>
                       <Button
@@ -216,10 +216,10 @@ export default function BankAccountsSharePage() {
                       </Button>
                     </div>
 
-                    <div className="mt-auto border-t border-zinc-100 pt-4 dark:border-emerald-900/60">
+                    <div className="mt-auto border-t border-zinc-100 pt-4 dark:border-border">
                       <Button
                         type="button"
-                        className="w-full cursor-pointer bg-emerald-600 text-white hover:bg-emerald-700"
+                        className="w-full cursor-pointer bg-brand-600 text-white hover:bg-brand-700"
                         onClick={() => void handleCopy(fullBlock, `${baseKey}-all`)}
                         disabled={
                           !row.account_name?.trim() && !row.account_number?.trim()

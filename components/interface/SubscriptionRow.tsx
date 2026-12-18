@@ -754,7 +754,7 @@ export function SubscriptionRow({
             {clientEditHref ? (
               <Link
                 href={clientEditHref}
-                className="truncate text-base font-semibold text-emerald-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:text-emerald-300"
+                className="truncate text-base font-semibold text-brand-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:text-muted-foreground"
                 aria-label={`Abrir edición de cliente: ${clientEditLabel}`}
               >
                 {clientFullName}
@@ -785,7 +785,7 @@ export function SubscriptionRow({
               type="button"
               variant="outline"
               size="sm"
-              className="h-8 gap-1 px-2 border-emerald-200 text-emerald-600 hover:bg-emerald-50 dark:border-emerald-500/60 dark:text-emerald-400 dark:hover:bg-emerald-500/10"
+              className="h-8 gap-1 px-2 border-brand-200 text-brand-600 hover:bg-brand-50 dark:border-border dark:text-muted-foreground dark:hover:bg-brand-500/10"
               aria-label={whatsappTooltip}
               disabled={whatsappDisabled}
               onClick={handleSendPasswordWhatsapp}
@@ -991,7 +991,7 @@ export function SubscriptionRow({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={isBusy || isPaymentMonthNotApplicable}
-              className="inline-flex h-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 px-3 text-sm font-medium text-zinc-800 transition hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
+              className="inline-flex h-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 px-3 text-sm font-medium text-zinc-800 transition hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
             >
               {uploadingReceipt
                 ? "Subiendo…"
@@ -1026,7 +1026,7 @@ export function SubscriptionRow({
                   href={receiptPreviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="truncate text-xs font-medium text-emerald-700 underline-offset-2 hover:underline dark:text-emerald-300"
+                  className="truncate text-xs font-medium text-brand-700 underline-offset-2 hover:underline dark:text-muted-foreground"
                 >
                   {receiptFileName}
                 </a>

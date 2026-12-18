@@ -209,7 +209,7 @@ export default function EmailsAdminPage() {
             <header className="flex items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold">Correos</h1>
-                    <p className="text-sm text-zinc-600 dark:text-emerald-300">
+                    <p className="text-sm text-zinc-600 dark:text-muted-foreground">
                         Administra todos los correos usados en tu sistema.
                     </p>
                 </div>
@@ -218,7 +218,7 @@ export default function EmailsAdminPage() {
                     <Button
                         variant="outline"
                         size="icon"
-                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                         onClick={loadEmails}
                         disabled={loading}
                     >
@@ -226,7 +226,7 @@ export default function EmailsAdminPage() {
                     </Button>
 
                     <Button
-                        className="cursor-pointer bg-emerald-600 text-white hover:bg-emerald-700"
+                        className="cursor-pointer bg-brand-600 text-white hover:bg-brand-700"
                         onClick={openCreateModal}
                     >
                         <LuPlus className="mr-2 h-4 w-4" />
@@ -239,7 +239,7 @@ export default function EmailsAdminPage() {
                 <p className="text-sm text-red-600 dark:text-red-400">{globalError}</p>
             )}
 
-            <Card className="border border-zinc-200 bg-white shadow-sm dark:border-emerald-800 dark:bg-emerald-900/60">
+            <Card className="border border-zinc-200 bg-white shadow-sm dark:border-border dark:bg-card">
                 <CardHeader>
                     <CardTitle className="text-base">Lista de correos</CardTitle>
                     <CardDescription>
@@ -256,8 +256,8 @@ export default function EmailsAdminPage() {
                     />
                     <TableScrollArea>
                         <table className="w-full min-w-max border-collapse text-sm">
-                            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-emerald-800 dark:bg-emerald-900">
-                                <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-emerald-300">
+                            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
+                                <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-muted-foreground">
                                     <th className="py-3.5 px-4">ID</th>
                                     <th className="py-3.5 px-4">Correo</th>
                                     <th className="py-3.5 px-4">Creado el</th>
@@ -269,7 +269,7 @@ export default function EmailsAdminPage() {
                                     <tr>
                                         <td
                                             colSpan={4}
-                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300"
+                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground"
                                         >
                                             Cargando correos...
                                         </td>
@@ -278,7 +278,7 @@ export default function EmailsAdminPage() {
                                     <tr>
                                         <td
                                             colSpan={4}
-                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300"
+                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground"
                                         >
                                             No se encontraron correos. Haz clic en &quot;Nuevo
                                             correo&quot; para agregar uno.
@@ -288,7 +288,7 @@ export default function EmailsAdminPage() {
                                     <tr>
                                         <td
                                             colSpan={4}
-                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300"
+                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground"
                                         >
                                             No hay resultados para &quot;{tableSearch.trim()}&quot;.
                                         </td>
@@ -297,15 +297,15 @@ export default function EmailsAdminPage() {
                                     filteredEmails.map((row) => (
                                         <tr
                                             key={row.id_email}
-                                            className="border-b border-zinc-100 last:border-b-0 dark:border-emerald-900/60"
+                                            className="border-b border-zinc-100 last:border-b-0 dark:border-border"
                                         >
-                                            <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-emerald-100">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-foreground">
                                                 {row.id_email}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-emerald-50">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-foreground">
                                                 {row.email_address}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-emerald-200">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-muted-foreground">
                                                 {row.created_at
                                                     ? new Date(row.created_at).toLocaleString()
                                                     : "-"}
@@ -315,7 +315,7 @@ export default function EmailsAdminPage() {
                                                     <Button
                                                         size="icon"
                                                         variant="outline"
-                                                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                                                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                                                         onClick={() => openEditModal(row)}
                                                     >
                                                         <LuPencil className="h-4 w-4" />
@@ -341,7 +341,7 @@ export default function EmailsAdminPage() {
 
             {/* Create modal */}
             <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <DialogHeader>
                         <DialogTitle>Nuevo correo</DialogTitle>
                         <DialogDescription>
@@ -374,7 +374,7 @@ export default function EmailsAdminPage() {
                         <Button
                             onClick={handleCreate}
                             disabled={saving}
-                            className="bg-emerald-600 text-white hover:bg-emerald-700"
+                            className="bg-brand-600 text-white hover:bg-brand-700"
                         >
                             {saving ? "Guardando..." : "Crear"}
                         </Button>
@@ -384,7 +384,7 @@ export default function EmailsAdminPage() {
 
             {/* Edit modal */}
             <Dialog open={editOpen} onOpenChange={setEditOpen}>
-                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <DialogHeader>
                         <DialogTitle>Editar correo</DialogTitle>
                         <DialogDescription>
@@ -416,7 +416,7 @@ export default function EmailsAdminPage() {
                         <Button
                             onClick={handleUpdate}
                             disabled={saving}
-                            className="bg-emerald-600 text-white hover:bg-emerald-700"
+                            className="bg-brand-600 text-white hover:bg-brand-700"
                         >
                             {saving ? "Guardando..." : "Guardar cambios"}
                         </Button>
@@ -426,12 +426,12 @@ export default function EmailsAdminPage() {
 
             {/* Delete modal */}
             <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
-                <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <AlertDialogHeader>
                         <AlertDialogTitle>Eliminar correo</AlertDialogTitle>
                         <AlertDialogDescription>
                             ¿Seguro que deseas eliminar{" "}
-                            <span className="font-mono text-zinc-700 dark:text-emerald-200">
+                            <span className="font-mono text-zinc-700 dark:text-muted-foreground">
                                 {currentEmail?.email_address}
                             </span>
                             ? Esta acción no se puede deshacer.
