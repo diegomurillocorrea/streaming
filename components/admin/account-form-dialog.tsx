@@ -65,14 +65,14 @@ type AccountFormState = {
 }
 
 const controlClass =
-  "h-11 rounded-xl border-zinc-200 bg-white text-sm text-zinc-900 shadow-none placeholder:text-zinc-400 dark:border-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-50 dark:placeholder:text-emerald-300/50"
+  "h-11 rounded-xl border-zinc-200 bg-white text-sm text-zinc-900 shadow-none placeholder:text-zinc-400 dark:border-border dark:bg-card/70 dark:text-foreground dark:placeholder:text-brand-300/50"
 
 const selectTriggerClass = `${controlClass} w-full min-w-0 max-w-full justify-between overflow-hidden px-3.5 [&_[data-slot=select-value]]:min-w-0 [&_[data-slot=select-value]]:truncate`
 
 const selectContentClass =
-  "max-h-72 border-zinc-200 bg-white text-zinc-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-50"
+  "max-h-72 border-zinc-200 bg-white text-zinc-900 dark:border-border dark:bg-card dark:text-foreground"
 
-const hintClass = "text-xs leading-relaxed text-zinc-500 dark:text-emerald-300/90"
+const hintClass = "text-xs leading-relaxed text-zinc-500 dark:text-muted-foreground/90"
 
 const paymentDateFromDay = (
   dayRaw: string,
@@ -264,7 +264,7 @@ const AccountFormDialogBody = ({
         <DialogTitle className="text-xl font-semibold tracking-tight text-zinc-950 dark:text-white">
           {account ? "Editar cuenta" : "Nueva cuenta"}
         </DialogTitle>
-        <DialogDescription className="text-sm leading-relaxed text-zinc-500 dark:text-emerald-200/80">
+        <DialogDescription className="text-sm leading-relaxed text-zinc-500 dark:text-muted-foreground/80">
           {account
             ? "Actualiza la información de esta cuenta de streaming."
             : "Crea una nueva cuenta. El costo de membresía del servicio se define en Empresas."}
@@ -316,7 +316,7 @@ const AccountFormDialogBody = ({
                 El costo de membresía mensual del servicio se edita en{" "}
                 <Link
                   href="/administration/companies"
-                  className="font-medium text-emerald-700 underline-offset-2 hover:underline dark:text-emerald-300"
+                  className="font-medium text-brand-700 underline-offset-2 hover:underline dark:text-muted-foreground"
                 >
                   Empresas
                 </Link>
@@ -368,7 +368,7 @@ const AccountFormDialogBody = ({
             />
           </div>
 
-          <div className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3.5 dark:border-emerald-800 dark:bg-emerald-900/40">
+          <div className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3.5 dark:border-border dark:bg-card/40">
             <input
               id="pin_included"
               type="checkbox"
@@ -379,7 +379,7 @@ const AccountFormDialogBody = ({
                   pin_included: e.target.checked,
                 }))
               }
-              className="mt-0.5 size-4 shrink-0 cursor-pointer rounded border-zinc-300 text-emerald-600 focus:ring-emerald-500 dark:border-emerald-600 dark:bg-emerald-950"
+              className="mt-0.5 size-4 shrink-0 cursor-pointer rounded border-zinc-300 text-brand-600 focus:ring-brand-500 dark:border-brand-600 dark:bg-card"
               aria-describedby="pin_included_desc"
             />
             <div className="min-w-0 space-y-1">
@@ -418,7 +418,7 @@ const AccountFormDialogBody = ({
                   placeholder="11"
                   aria-describedby="payment_day_desc"
                 />
-                <span className="text-sm text-zinc-600 dark:text-emerald-200">
+                <span className="text-sm text-zinc-600 dark:text-muted-foreground">
                   de cada mes
                 </span>
               </div>
@@ -456,7 +456,7 @@ const AccountFormDialogBody = ({
           <div className="space-y-2">
             <Label htmlFor="account_price_by_client">Precio al cliente</Label>
             <div className="relative max-w-xs">
-              <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm text-zinc-500 dark:text-emerald-300">
+              <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm text-zinc-500 dark:text-muted-foreground">
                 $
               </span>
               <Input
@@ -488,19 +488,19 @@ const AccountFormDialogBody = ({
           )}
         </div>
 
-        <DialogFooter className="shrink-0 gap-3 border-t border-zinc-200 bg-zinc-50 px-6 py-4 dark:border-emerald-800 dark:bg-emerald-950/80 sm:px-8">
+        <DialogFooter className="shrink-0 gap-3 border-t border-zinc-200 bg-zinc-50 px-6 py-4 dark:border-border dark:bg-card/80 sm:px-8">
           <Button
             type="button"
             variant="outline"
             onClick={() => onOpenChange(false)}
             disabled={saving}
-            className="h-11 rounded-xl border-zinc-200 px-5 dark:border-emerald-700 dark:bg-transparent dark:text-emerald-50 dark:hover:bg-emerald-900"
+            className="h-11 rounded-xl border-zinc-200 px-5 dark:border-border dark:bg-transparent dark:text-foreground dark:hover:bg-brand-900"
           >
             Cancelar
           </Button>
           <Button
             type="submit"
-            className="h-11 rounded-xl bg-emerald-600 px-5 text-white hover:bg-emerald-500"
+            className="h-11 rounded-xl bg-brand-600 px-5 text-white hover:bg-brand-500"
             disabled={saving}
           >
             {saving
@@ -531,7 +531,7 @@ export const AccountFormDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[min(92dvh,52rem)] w-full max-w-[calc(100%-1.5rem)] flex-col gap-0 overflow-hidden rounded-2xl border-zinc-200 bg-white p-0 text-zinc-900 shadow-2xl sm:max-w-3xl dark:border-emerald-800 dark:bg-emerald-950 dark:text-white">
+      <DialogContent className="flex max-h-[min(92dvh,52rem)] w-full max-w-[calc(100%-1.5rem)] flex-col gap-0 overflow-hidden rounded-2xl border-zinc-200 bg-white p-0 text-zinc-900 shadow-2xl sm:max-w-3xl dark:border-border dark:bg-card dark:text-white">
         <AccountFormDialogBody
           key={formKey}
           account={account}

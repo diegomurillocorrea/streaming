@@ -273,7 +273,7 @@ Tipo de cuenta: Ahorro`;
             <header className="flex items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold">Cuentas bancarias</h1>
-                    <p className="text-sm text-zinc-600 dark:text-emerald-300">
+                    <p className="text-sm text-zinc-600 dark:text-muted-foreground">
                         Administra las cuentas bancarias usadas en tu negocio.
                     </p>
                 </div>
@@ -282,7 +282,7 @@ Tipo de cuenta: Ahorro`;
                     <Button
                         variant="outline"
                         size="icon"
-                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                         onClick={loadAccounts}
                         disabled={hasMounted && isTableLoading}
                     >
@@ -293,7 +293,7 @@ Tipo de cuenta: Ahorro`;
 
                     <Button
                         variant="outline"
-                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                         asChild
                     >
                         <Link
@@ -307,7 +307,7 @@ Tipo de cuenta: Ahorro`;
                     </Button>
 
                     <Button
-                        className="cursor-pointer bg-emerald-600 text-white hover:bg-emerald-700"
+                        className="cursor-pointer bg-brand-600 text-white hover:bg-brand-700"
                         onClick={openCreateModal}
                     >
                         <LuPlus className="mr-2 h-4 w-4" />
@@ -320,7 +320,7 @@ Tipo de cuenta: Ahorro`;
                 <p className="text-sm text-red-600 dark:text-red-400">{globalError}</p>
             )}
 
-            <Card className="border border-zinc-200 bg-white shadow-sm dark:border-emerald-800 dark:bg-emerald-900/60">
+            <Card className="border border-zinc-200 bg-white shadow-sm dark:border-border dark:bg-card">
                 <CardHeader>
                     <CardTitle className="text-base">Lista de cuentas bancarias</CardTitle>
                     <CardDescription>
@@ -337,8 +337,8 @@ Tipo de cuenta: Ahorro`;
                     />
                     <TableScrollArea>
                         <table className="w-full min-w-max border-collapse text-sm">
-                            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-emerald-800 dark:bg-emerald-900">
-                                <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-emerald-300">
+                            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
+                                <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-muted-foreground">
                                     <th className="py-3.5 px-4">ID</th>
                                     <th className="py-3.5 px-4">Nombre de cuenta</th>
                                     <th className="py-3.5 px-4">Banco</th>
@@ -352,7 +352,7 @@ Tipo de cuenta: Ahorro`;
                                     <tr>
                                         <td
                                             colSpan={6}
-                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300"
+                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground"
                                         >
                                             Cargando cuentas bancarias...
                                         </td>
@@ -361,7 +361,7 @@ Tipo de cuenta: Ahorro`;
                                     <tr>
                                         <td
                                             colSpan={6}
-                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300"
+                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground"
                                         >
                                             No se encontraron cuentas bancarias. Haz clic en
                                             &quot;Nueva cuenta bancaria&quot; para agregar una.
@@ -371,7 +371,7 @@ Tipo de cuenta: Ahorro`;
                                     <tr>
                                         <td
                                             colSpan={6}
-                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300"
+                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground"
                                         >
                                             No hay resultados para &quot;{tableSearch.trim()}&quot;.
                                         </td>
@@ -380,21 +380,21 @@ Tipo de cuenta: Ahorro`;
                                     filteredBankAccounts.map((row) => (
                                         <tr
                                             key={row.id_bank_account}
-                                            className="border-b border-zinc-100 last:border-b-0 dark:border-emerald-900/60"
+                                            className="border-b border-zinc-100 last:border-b-0 dark:border-border"
                                         >
-                                            <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-emerald-100">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-foreground">
                                                 {row.id_bank_account}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-emerald-50">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-foreground">
                                                 {row.account_name}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-emerald-50">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-foreground">
                                                 {row.bank_name}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-emerald-200">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-muted-foreground">
                                                 {formatAccountNumber(row.account_number)}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-emerald-200">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-muted-foreground">
                                                 {row.created_at
                                                     ? new Date(row.created_at).toLocaleString()
                                                     : "-"}
@@ -404,7 +404,7 @@ Tipo de cuenta: Ahorro`;
                                                     <Button
                                                         size="icon"
                                                         variant="outline"
-                                                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                                                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                                                         onClick={() => handleCopyAccountDetails(row)}
                                                         aria-label="Copiar información de la cuenta"
                                                         title="Copiar"
@@ -414,7 +414,7 @@ Tipo de cuenta: Ahorro`;
                                                     <Button
                                                         size="icon"
                                                         variant="outline"
-                                                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                                                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                                                         onClick={() => openEditModal(row)}
                                                     >
                                                         <LuPencil className="h-4 w-4" />
@@ -440,7 +440,7 @@ Tipo de cuenta: Ahorro`;
 
             {/* ---------- Create modal ---------- */}
             <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <DialogHeader>
                         <DialogTitle>Nueva cuenta bancaria</DialogTitle>
                         <DialogDescription>
@@ -501,7 +501,7 @@ Tipo de cuenta: Ahorro`;
                         <Button
                             onClick={handleCreate}
                             disabled={saving}
-                            className="bg-emerald-600 text-white hover:bg-emerald-700"
+                            className="bg-brand-600 text-white hover:bg-brand-700"
                         >
                             {saving ? "Guardando..." : "Crear"}
                         </Button>
@@ -511,7 +511,7 @@ Tipo de cuenta: Ahorro`;
 
             {/* ---------- Edit modal ---------- */}
             <Dialog open={editOpen} onOpenChange={setEditOpen}>
-                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <DialogHeader>
                         <DialogTitle>Editar cuenta bancaria</DialogTitle>
                         <DialogDescription>
@@ -569,7 +569,7 @@ Tipo de cuenta: Ahorro`;
                         <Button
                             onClick={handleUpdate}
                             disabled={saving}
-                            className="bg-emerald-600 text-white hover:bg-emerald-700"
+                            className="bg-brand-600 text-white hover:bg-brand-700"
                         >
                             {saving ? "Guardando..." : "Guardar cambios"}
                         </Button>
@@ -579,12 +579,12 @@ Tipo de cuenta: Ahorro`;
 
             {/* ---------- Delete modal ---------- */}
             <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
-                <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <AlertDialogHeader>
                         <AlertDialogTitle>Eliminar cuenta bancaria</AlertDialogTitle>
                         <AlertDialogDescription>
                             ¿Seguro que deseas eliminar{" "}
-                            <span className="font-mono text-zinc-700 dark:text-emerald-200">
+                            <span className="font-mono text-zinc-700 dark:text-muted-foreground">
                                 {currentAccount?.account_name}
                             </span>
                             ? Esta acción no se puede deshacer.

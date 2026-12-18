@@ -242,7 +242,7 @@ export default function AdminAccountsPage() {
       <header className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Cuentas</h1>
-          <p className="text-sm text-zinc-600 dark:text-emerald-300">
+          <p className="text-sm text-zinc-600 dark:text-muted-foreground">
             Administra todas las cuentas de streaming y su información asociada.
           </p>
         </div>
@@ -251,7 +251,7 @@ export default function AdminAccountsPage() {
           <Button
             variant="outline"
             size="icon"
-            className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+            className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
             onClick={loadData}
             disabled={hasMounted && loading}
             title="Actualizar"
@@ -261,7 +261,7 @@ export default function AdminAccountsPage() {
             />
           </Button>
           <Button
-            className="cursor-pointer bg-emerald-600 text-white hover:bg-emerald-700"
+            className="cursor-pointer bg-brand-600 text-white hover:bg-brand-700"
             onClick={openCreateDialog}
           >
             <LuPlus className="mr-2 h-4 w-4" />
@@ -279,7 +279,7 @@ export default function AdminAccountsPage() {
         </p>
       )}
 
-      <Card className="border border-zinc-200 bg-white shadow-sm dark:border-emerald-800 dark:bg-emerald-900/60">
+      <Card className="border border-zinc-200 bg-white shadow-sm dark:border-border dark:bg-card">
         <CardHeader>
           <CardTitle className="text-base">Lista de cuentas</CardTitle>
           <CardDescription>
@@ -296,8 +296,8 @@ export default function AdminAccountsPage() {
           />
           <TableScrollArea>
             <table className="w-full min-w-max border-collapse text-sm">
-              <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-emerald-800 dark:bg-emerald-900">
-                <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-emerald-300">
+              <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
+                <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-muted-foreground">
                   <th className="py-3.5 px-4">ID</th>
                   <th className="py-3.5 px-4">Nombre de cuenta</th>
                   <th className="py-3.5 px-4">Servicio</th>
@@ -317,19 +317,19 @@ export default function AdminAccountsPage() {
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan={9} className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300">
+                    <td colSpan={9} className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground">
                       Cargando cuentas...
                     </td>
                   </tr>
                 ) : accounts.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300">
+                    <td colSpan={9} className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground">
                       Aún no hay cuentas. Haz clic en &quot;Nueva cuenta&quot; para agregar la primera.
                     </td>
                   </tr>
                 ) : filteredAccounts.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300">
+                    <td colSpan={9} className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground">
                       No hay resultados para &quot;{tableSearch.trim()}&quot;.
                     </td>
                   </tr>
@@ -340,24 +340,24 @@ export default function AdminAccountsPage() {
                     return (
                     <tr
                       key={acc.id_account}
-                      className="border-b border-zinc-100 last:border-b-0 dark:border-emerald-900/60"
+                      className="border-b border-zinc-100 last:border-b-0 dark:border-border"
                     >
-                      <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-emerald-100">
+                      <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-foreground">
                         {acc.id_account ?? "-"}
                       </td>
-                      <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-emerald-50">
+                      <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-foreground">
                         {acc.id_account != null && acc.account_name ? (
                           canAccessAccountSubscriptionsPage(acc) ? (
                             <Link
                               href={`/administration/subscriptions/${acc.id_account}`}
-                              className="font-medium text-emerald-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:text-emerald-300 dark:focus-visible:outline-emerald-400"
+                              className="font-medium text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-muted-foreground dark:focus-visible:outline-brand-400"
                               aria-label={`Ver clientes y pagos de la cuenta ${acc.account_name}`}
                             >
                               {acc.account_name}
                             </Link>
                           ) : (
                             <span
-                              className="font-medium text-zinc-600 dark:text-emerald-200/90"
+                              className="font-medium text-zinc-600 dark:text-muted-foreground/90"
                               title="Configura día de pago y precio al cliente en esta cuenta para abrir suscripciones"
                               aria-label={`${acc.account_name}: completa día de pago y precio al cliente para ver suscripciones`}
                             >
@@ -368,28 +368,28 @@ export default function AdminAccountsPage() {
                           acc.account_name || "-"
                         )}
                       </td>
-                      <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-emerald-50">
+                      <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-foreground">
                         {(Array.isArray(acc.companies)
                           ? acc.companies[0]?.company_name
                           : acc.companies?.company_name) ?? "-"}
                       </td>
-                      <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-emerald-200">
+                      <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-muted-foreground">
                         {(Array.isArray(acc.emails)
                           ? acc.emails[0]?.email_address
                           : acc.emails?.email_address) ?? "-"}
                       </td>
-                      <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-emerald-200">
+                      <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-muted-foreground">
                         {formatRecurringPaymentDayLabel(acc.payment_date) ?? "-"}
                       </td>
-                      <td className="py-3.5 px-4 align-middle text-center tabular-nums text-zinc-700 dark:text-emerald-100">
+                      <td className="py-3.5 px-4 align-middle text-center tabular-nums text-zinc-700 dark:text-foreground">
                         {acc.max_clients ?? DEFAULT_MAX_CLIENTS}
                       </td>
-                      <td className="py-3.5 px-4 align-middle text-right text-zinc-600 dark:text-emerald-200">
+                      <td className="py-3.5 px-4 align-middle text-right text-zinc-600 dark:text-muted-foreground">
                         {rowMembershipCost != null
                           ? `$${rowMembershipCost.toFixed(2)}`
                           : "-"}
                       </td>
-                      <td className="py-3.5 px-4 align-middle text-right text-zinc-600 dark:text-emerald-200">
+                      <td className="py-3.5 px-4 align-middle text-right text-zinc-600 dark:text-muted-foreground">
                         {acc.account_price_by_client !== null &&
                         acc.account_price_by_client !== undefined
                           ? `$${Number(acc.account_price_by_client).toFixed(2)}`
@@ -400,7 +400,7 @@ export default function AdminAccountsPage() {
                           <Button
                             size="icon"
                             variant="outline"
-                            className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                            className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                             onClick={() => openEditDialog(acc)}
                           >
                             <LuPencil className="h-4 w-4" />
@@ -442,12 +442,12 @@ export default function AdminAccountsPage() {
           if (!open) setDeleteTarget(null);
         }}
       >
-        <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+        <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
           <AlertDialogHeader>
             <AlertDialogTitle>Eliminar cuenta</AlertDialogTitle>
             <AlertDialogDescription>
               ¿Seguro que deseas eliminar la cuenta{" "}
-              <span className="font-mono text-zinc-700 dark:text-emerald-200">
+              <span className="font-mono text-zinc-700 dark:text-muted-foreground">
                 {deleteTarget?.account_name}
               </span>
               ? Esta acción no se puede deshacer.
