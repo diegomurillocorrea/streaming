@@ -1,10 +1,10 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
 import { AdminPeriodToolbar } from "@/components/admin/admin-period-toolbar"
+import { PlayinLogo } from "@/components/brand/playin-logo"
 import { Footer } from "@/components/footer"
 import { useBreakpoint } from "@/hooks/use-breakpoint"
 import { useTheme } from "@/hooks/use-theme"
@@ -64,26 +64,14 @@ function BrandLogoLink({
   onClick?: () => void
   size?: "desktop" | "mobile"
 }) {
-  const textClass = size === "mobile" ? "text-lg" : "text-xl"
-  const imgClass = size === "mobile" ? "h-6 w-6" : "h-8 w-8"
-  const imgPx = size === "mobile" ? 24 : 32
-
   return (
     <Link
       href={href}
       onClick={onClick}
-      className={`inline-flex items-center gap-2 font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 ${textClass}`}
-      aria-label="DAIEGO Streaming"
+      className="inline-flex items-center"
+      aria-label="Playin — Inicio"
     >
-      <Image
-        src="/DAIEGO.png"
-        alt=""
-        width={imgPx}
-        height={imgPx}
-        className={`${imgClass} shrink-0 object-contain`}
-        unoptimized
-      />
-      <span>Streaming</span>
+      <PlayinLogo size={size === "mobile" ? 24 : 32} />
     </Link>
   )
 }

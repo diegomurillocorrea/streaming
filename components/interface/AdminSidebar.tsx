@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link"
-import Image from "next/image"
 import { useEffect, useMemo, useState } from "react"
 import { usePathname } from "next/navigation"
 import { LuSun } from "react-icons/lu"
 
+import { PlayinLogo } from "@/components/brand/playin-logo"
 import { createClient as createBrowserClient } from "@/lib/supabase/client"
 import LogoutButton from "@/components/interface/LogoutButton"
 
@@ -63,20 +63,10 @@ export default function AdminSidebar() {
             <div className="px-4 py-5 border-b border-[#0f3d35]">
                 <Link
                     href="/"
-                    className="inline-flex items-center gap-2 cursor-pointer"
-                    aria-label="DAIEGO Streaming — Inicio"
+                    className="inline-flex items-center cursor-pointer"
+                    aria-label="Playin — Inicio"
                 >
-                    <Image
-                        src="/DAIEGO.png"
-                        alt=""
-                        width={28}
-                        height={28}
-                        className="h-7 w-7 shrink-0 object-contain"
-                        unoptimized
-                    />
-                    <span className="text-xs font-semibold uppercase tracking-wide text-[#7ddbbf] hover:text-[#eafff5] transition-colors">
-                        Streaming
-                    </span>
+                    <PlayinLogo tone="onBrand" size={28} />
                 </Link>
                 <p className="text-sm text-[#d1fae5] mt-1">Administración</p>
             </div>
