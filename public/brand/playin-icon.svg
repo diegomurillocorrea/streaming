@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 92 92">
+  <defs>
+    <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4E5DFF"/><stop offset=".55" stop-color="#2433F0"/><stop offset="1" stop-color="#141CA8"/></linearGradient>
+    <radialGradient id="gGlow" cx=".28" cy=".18" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gPinkGlow" cx=".78" cy=".88" r=".6"><stop offset="0" stop-color="#FF5DA2" stop-opacity=".55"/><stop offset="1" stop-color="#FF5DA2" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gFront" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DCE1FF"/></linearGradient>
+    <linearGradient id="gPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8CC0"/><stop offset="1" stop-color="#F23D8B"/></linearGradient>
+    <linearGradient id="gBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AA5FF"/><stop offset="1" stop-color="#5B67FF"/></linearGradient>
+    <linearGradient id="gEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+    <filter id="fSh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="-1.5" dy="3" stdDeviation="2.4" flood-color="#0A0F70" flood-opacity=".45"/></filter>
+    <clipPath id="cTile"><rect x="4" y="4" width="92" height="92" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#cTile)">
+    <rect x="4" y="4" width="92" height="92" fill="url(#gBg)"/>
+    <rect x="4" y="4" width="92" height="92" fill="url(#gPinkGlow)"/>
+    <g filter="url(#fSh)">
+  <path d="M31 37 L31 75 L63 56 Z" fill="url(#gBack)" stroke="url(#gBack)" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M37 32 L37 70 L69 51 Z" fill="url(#gPink)" stroke="url(#gPink)" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M44 27 L44 65 L76 46 Z" fill="url(#gFront)" stroke="url(#gFront)" stroke-width="9" stroke-linejoin="round"/>
+    </g>
+    <rect x="4" y="4" width="92" height="92" fill="url(#gGlow)"/>
+  </g>
+  <rect x="4.6" y="4.6" width="90.8" height="90.8" rx="25.4" fill="none" stroke="url(#gEdge)" stroke-width="1.2"/>
+</svg>
