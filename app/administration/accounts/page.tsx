@@ -23,8 +23,10 @@ import {
   AlertDialogAction,
 } from "@/components/ui/alert-dialog";
 
-import { LuPlus, LuPencil, LuTrash2, LuRefreshCw } from "react-icons/lu";
+import { Radio, RefreshCw } from "lucide-react";
+import { LuPlus, LuPencil, LuTrash2 } from "react-icons/lu";
 
+import { PageHeader } from "@/components/admin/page-header";
 import {
   AccountFormDialog,
   type AccountFormAccount,
@@ -239,26 +241,28 @@ export default function AdminAccountsPage() {
 
   return (
     <main className="mx-auto space-y-4">
-      <header className="flex items-center justify-between gap-4">
-        <div>
-          <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground md:text-[30px]">Cuentas</h1>
-          <p className="text-sm text-zinc-600 dark:text-muted-foreground">
-            Administra todas las cuentas de streaming y su información asociada.
-          </p>
-        </div>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <PageHeader
+          icon={Radio}
+          title="Cuentas"
+          description="Administra las cuentas de streaming."
+        />
 
         <div className="flex gap-2">
           <Button
+            type="button"
             variant="outline"
-            size="icon"
-            className="h-9 w-9 cursor-pointer rounded-full border-border"
+            size="sm"
             onClick={loadData}
             disabled={hasMounted && loading}
-            title="Actualizar"
+            className="h-9 gap-2 rounded-full border-border px-4 text-sm font-medium"
+            aria-label="Actualizar cuentas"
           >
-            <LuRefreshCw
+            <RefreshCw
               className={`h-4 w-4 ${hasMounted && loading ? "animate-spin" : ""}`}
+              aria-hidden
             />
+            Actualizar
           </Button>
           <Button
             className="cursor-pointer bg-brand-600 text-white hover:bg-brand-700"
@@ -268,7 +272,7 @@ export default function AdminAccountsPage() {
             Nueva cuenta
           </Button>
         </div>
-      </header>
+      </div>
 
       {loadError && (
         <p
@@ -283,7 +287,7 @@ export default function AdminAccountsPage() {
         <CardHeader>
           <CardTitle className="text-base">Lista de cuentas</CardTitle>
           <CardDescription>
-            Todas las cuentas guardadas en la tabla <code>accounts</code>.
+            Todas las cuentas de streaming registradas.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -350,7 +354,7 @@ export default function AdminAccountsPage() {
                           canAccessAccountSubscriptionsPage(acc) ? (
                             <Link
                               href={`/administration/subscriptions/${acc.id_account}`}
-                              className="inline-flex items-center gap-1 font-medium text-brand-600 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 dark:text-brand-300"
+                              className="inline-flex items-center gap-1 font-medium text-foreground hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 dark:text-foreground dark:hover:text-brand-300"
                               aria-label={`Ver clientes y pagos de la cuenta ${acc.account_name}`}
                             >
                               {acc.account_name}
@@ -407,8 +411,8 @@ export default function AdminAccountsPage() {
                           </Button>
                           <Button
                             size="icon"
-                            variant="outline"
-                            className="cursor-pointer border-red-200 text-red-600 hover:bg-red-50 dark:border-red-500/60 dark:text-red-400 dark:hover:bg-red-500 dark:hover:text-white"
+                            variant="ghost"
+                            className="cursor-pointer text-zinc-400 hover:border hover:border-red-200 hover:bg-red-50 hover:text-red-600 dark:text-zinc-500 dark:hover:border-red-500/40 dark:hover:bg-red-500/10 dark:hover:text-red-400"
                             onClick={() => setDeleteTarget(acc)}
                           >
                             <LuTrash2 className="h-4 w-4" />

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react"
 import { RefreshCw, TrendingDown, TrendingUp, Wallet } from "lucide-react"
 
+import { PageHeader } from "@/components/admin/page-header"
 import { useAdminPeriod } from "@/components/providers/admin-period-provider"
 import { Button } from "@/components/ui/button"
 import {
@@ -334,49 +335,35 @@ export default function MonthlyFinancePage() {
   }
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-8">
-      <header className="space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300">
-              <Wallet className="h-5 w-5" aria-hidden />
-            </span>
-            <div>
-              <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground md:text-[30px]">
-                Finanzas del mes
-              </h1>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                Ingresos por cobros registrados, costo de membresías y clientes
-                pagados vs pendientes solo para empresas con costo de membresía
-                configurado (servicios sin ese costo, p. ej. correo interno, no
-                entran aquí).
-              </p>
-            </div>
-          </div>
+    <div className="mx-auto flex flex-col gap-8">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <PageHeader
+          icon={Wallet}
+          title="Finanzas del mes"
+          description="Cobros, membresías y resultado del mes para cuentas con costo configurado."
+        />
 
-          <div className="flex flex-wrap items-end gap-3">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={handleRefresh}
-              disabled={loading}
-              className="h-9 gap-2 rounded-full border-border px-4 text-sm font-medium"
-              aria-label="Actualizar datos del mes"
-            >
-              <RefreshCw
-                className={`h-4 w-4 ${isLoadingUi ? "animate-spin" : ""}`}
-                aria-hidden
-              />
-              Actualizar
-            </Button>
-          </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            {monthLabel}
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleRefresh}
+            disabled={loading}
+            className="h-9 gap-2 rounded-full border-border px-4 text-sm font-medium"
+            aria-label="Actualizar datos del mes"
+          >
+            <RefreshCw
+              className={`h-4 w-4 ${isLoadingUi ? "animate-spin" : ""}`}
+              aria-hidden
+            />
+            Actualizar
+          </Button>
         </div>
-
-        <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-          {monthLabel}
-        </p>
-      </header>
+      </div>
 
       {loadError && (
         <p className="text-sm text-red-600 dark:text-red-400" role="alert">
@@ -438,8 +425,8 @@ export default function MonthlyFinancePage() {
                 <CardDescription className="text-[13px] font-medium text-muted-foreground">
                   Resultado del mes
                 </CardDescription>
-                {!isLoadingUi &&
-                  (netResult >= 0 ? (
+                {!isLoadingUi && netResult !== 0 &&
+                  (netResult > 0 ? (
                     <TrendingUp
                       className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
                       aria-hidden
@@ -453,11 +440,11 @@ export default function MonthlyFinancePage() {
               </div>
               <CardTitle
                 className={`font-display text-3xl font-bold tabular-nums tracking-tight ${
-                  !isLoadingUi && netResult >= 0
+                  !isLoadingUi && netResult > 0
                     ? "text-emerald-700 dark:text-emerald-400"
-                    : !isLoadingUi
+                    : !isLoadingUi && netResult < 0
                       ? "text-red-600 dark:text-red-400"
-                      : ""
+                      : "text-foreground"
                 }`}
               >
                 {isLoadingUi ? (
@@ -479,7 +466,13 @@ export default function MonthlyFinancePage() {
               <CardDescription className="text-[13px] font-medium text-muted-foreground">
                 Clientes pagados
               </CardDescription>
-              <CardTitle className="font-display text-3xl font-bold tabular-nums tracking-tight text-foreground">
+              <CardTitle
+                className={`font-display text-3xl font-bold tabular-nums tracking-tight ${
+                  !isLoadingUi && paidClientsCount > 0
+                    ? "text-emerald-700 dark:text-emerald-400"
+                    : "text-foreground"
+                }`}
+              >
                 {isLoadingUi ? (
                   <span className="inline-block h-9 w-12 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-700" />
                 ) : (
@@ -498,7 +491,13 @@ export default function MonthlyFinancePage() {
               <CardDescription className="text-[13px] font-medium text-muted-foreground">
                 Clientes pendientes
               </CardDescription>
-              <CardTitle className="font-display text-3xl font-bold tabular-nums tracking-tight text-amber-700 dark:text-amber-400">
+              <CardTitle
+                className={`font-display text-3xl font-bold tabular-nums tracking-tight ${
+                  !isLoadingUi && pendingClientsCount > 0
+                    ? "text-amber-700 dark:text-amber-400"
+                    : "text-foreground"
+                }`}
+              >
                 {isLoadingUi ? (
                   <span className="inline-block h-9 w-12 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-700" />
                 ) : (

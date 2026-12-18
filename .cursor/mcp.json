@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "url": "https://mcp.supabase.com/mcp?project_ref=cogexpdbgkvhturcbdqq"
+    },
+    "todos": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-postgrest@latest",
+        "--apiUrl",
+        "https://cogexpdbgkvhturcbdqq.supabase.co/rest/v1",
+        "--apiKey",
+        "sb_publishable_4nah50ZkoLPcfic9zqUOeg_D4nC0yDC",
+        "--schema",
+        "public"
+      ]
+    }
+  }
+}

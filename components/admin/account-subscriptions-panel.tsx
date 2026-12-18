@@ -104,7 +104,7 @@ export const AccountSubscriptionsPanel = ({
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-500">
             Monto + comprobante
           </p>
-          <p className="mt-1 font-display text-3xl font-bold tabular-nums tracking-tight text-emerald-700 dark:text-emerald-400">
+          <p className={`mt-1 font-display text-3xl font-bold tabular-nums tracking-tight ${confirmedCount > 0 ? "text-emerald-700 dark:text-emerald-400" : "text-foreground"}`}>
             {confirmedCount}
           </p>
         </div>
@@ -123,7 +123,7 @@ export const AccountSubscriptionsPanel = ({
           <p className="text-[13px] font-medium text-muted-foreground">
             Pendientes
           </p>
-          <p className="mt-1 font-display text-3xl font-bold tabular-nums tracking-tight text-amber-700 dark:text-amber-400">
+          <p className={`mt-1 font-display text-3xl font-bold tabular-nums tracking-tight ${pendingCount > 0 ? "text-amber-700 dark:text-amber-400" : "text-foreground"}`}>
             {pendingCount}
           </p>
         </div>

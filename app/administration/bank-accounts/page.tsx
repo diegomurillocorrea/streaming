@@ -35,7 +35,10 @@ import {
     AlertDialogAction,
 } from "@/components/ui/alert-dialog";
 
-import { LuPlus, LuPencil, LuTrash2, LuRefreshCw, LuCopy } from "react-icons/lu";
+import { Landmark, RefreshCw } from "lucide-react";
+import { LuPlus, LuPencil, LuTrash2, LuCopy } from "react-icons/lu";
+
+import { PageHeader } from "@/components/admin/page-header";
 
 import { TableScrollArea } from "@/components/admin/table-scroll-area";
 import { TableSearchInput } from "@/components/admin/table-search-input";
@@ -270,25 +273,28 @@ Tipo de cuenta: Ahorro`;
 
     return (
         <main className="mx-auto space-y-4">
-            <header className="flex items-center justify-between gap-4">
-                <div>
-                    <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground md:text-[30px]">Cuentas bancarias</h1>
-                    <p className="text-sm text-zinc-600 dark:text-muted-foreground">
-                        Administra las cuentas bancarias usadas en tu negocio.
-                    </p>
-                </div>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+                <PageHeader
+                    icon={Landmark}
+                    title="Cuentas bancarias"
+                    description="Administra las cuentas bancarias de tu negocio."
+                />
 
                 <div className="flex gap-2">
                     <Button
+                        type="button"
                         variant="outline"
-                        size="icon"
-                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
+                        size="sm"
                         onClick={loadAccounts}
                         disabled={hasMounted && isTableLoading}
+                        className="h-9 gap-2 rounded-full border-border px-4 text-sm font-medium"
+                        aria-label="Actualizar cuentas bancarias"
                     >
-                        <LuRefreshCw
+                        <RefreshCw
                             className={`h-4 w-4 ${hasMounted && isTableLoading ? "animate-spin" : ""}`}
+                            aria-hidden
                         />
+                        Actualizar
                     </Button>
 
                     <Button
@@ -314,7 +320,7 @@ Tipo de cuenta: Ahorro`;
                         Nueva cuenta bancaria
                     </Button>
                 </div>
-            </header>
+            </div>
 
             {globalError && (
                 <p className="text-sm text-red-600 dark:text-red-400">{globalError}</p>
@@ -324,7 +330,7 @@ Tipo de cuenta: Ahorro`;
                 <CardHeader>
                     <CardTitle className="text-base">Lista de cuentas bancarias</CardTitle>
                     <CardDescription>
-                        All bank accounts stored in the <code>bank_accounts</code> table.
+                        Todas las cuentas bancarias registradas.
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
@@ -421,8 +427,8 @@ Tipo de cuenta: Ahorro`;
                                                     </Button>
                                                     <Button
                                                         size="icon"
-                                                        variant="outline"
-                                                        className="cursor-pointer border-red-200 text-red-600 hover:bg-red-50 dark:border-red-500/60 dark:text-red-400 dark:hover:bg-red-500 dark:hover:text-white"
+                                                        variant="ghost"
+                                                        className="cursor-pointer text-zinc-400 hover:border hover:border-red-200 hover:bg-red-50 hover:text-red-600 dark:text-zinc-500 dark:hover:border-red-500/40 dark:hover:bg-red-500/10 dark:hover:text-red-400"
                                                         onClick={() => openDeleteModal(row)}
                                                     >
                                                         <LuTrash2 className="h-4 w-4" />

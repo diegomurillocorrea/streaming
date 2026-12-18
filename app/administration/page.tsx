@@ -18,6 +18,7 @@ import {
 } from "lucide-react"
 import { FaWhatsapp } from "react-icons/fa"
 
+import { PageHeader } from "@/components/admin/page-header"
 import { TableScrollArea } from "@/components/admin/table-scroll-area"
 import { TableSearchInput } from "@/components/admin/table-search-input"
 import { useAdminPeriod } from "@/components/providers/admin-period-provider"
@@ -589,21 +590,11 @@ export default function AdministrationDashboardPage() {
 
   return (
     <div className="mx-auto flex flex-col gap-8">
-      <header className="space-y-2">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300">
-            <LayoutDashboard className="h-5 w-5" aria-hidden />
-          </span>
-          <div>
-            <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground md:text-[30px]">
-              Dashboard
-            </h1>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              Resumen de tu operación.
-            </p>
-          </div>
-        </div>
-      </header>
+      <PageHeader
+        icon={LayoutDashboard}
+        title="Dashboard"
+        description="Resumen de tu operación."
+      />
 
       <section aria-labelledby="metrics-heading" className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -679,7 +670,7 @@ export default function AdministrationDashboardPage() {
       >
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-wrap items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300">
               <CalendarClock className="h-5 w-5" aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
@@ -724,7 +715,6 @@ export default function AdministrationDashboardPage() {
                 <th className="whitespace-nowrap px-4 py-3.5 text-right">
                   Pago mensual
                 </th>
-                <th className="whitespace-nowrap px-4 py-3.5">Mes pendiente</th>
                 <th
                   className="whitespace-nowrap px-4 py-3.5"
                   title="Día de cobro dentro del mes pendiente del panel (mismo día del mes que inicio de servicio + período, o el día de pago de la cuenta)."
@@ -740,7 +730,7 @@ export default function AdministrationDashboardPage() {
             <tbody>
               {isLoadingUi ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-sm">
+                  <td colSpan={7} className="px-4 py-10 text-center text-sm">
                     <span className="inline-flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
                       <RefreshCw
                         className="h-4 w-4 animate-spin"
@@ -753,7 +743,7 @@ export default function AdministrationDashboardPage() {
               ) : upcomingRows.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={8}
+                    colSpan={7}
                     className="px-4 py-10 text-center text-sm text-zinc-500 dark:text-zinc-400"
                   >
                     No hay cobros pendientes en alcance financiero para{" "}
@@ -780,9 +770,6 @@ export default function AdministrationDashboardPage() {
                       {row.monthlyPriceDue === null
                         ? "—"
                         : formatMoney(row.monthlyPriceDue)}
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-zinc-800 dark:text-foreground">
-                      <span className="font-medium">{row.pendingMonthLabel}</span>
                     </td>
                     <td
                       className={`whitespace-nowrap px-4 py-3 tabular-nums font-medium ${
