@@ -4,13 +4,14 @@ import { cn } from "@/lib/utils"
 
 type Props = {
   variant?: "lockup" | "icon" | "wordmark"
-  tone?: "default" | "onBrand" | "mono"
+  tone?: "default" | "onBrand" | "onDark" | "mono"
   size?: number
   className?: string
 }
 
 const getIconSrc = (tone: Props["tone"], size: number) => {
   if (tone === "onBrand") return "/brand/playin-icon-white.svg"
+  if (tone === "onDark") return "/brand/playin-icon.svg"
   if (tone === "mono") return "/brand/playin-icon-mono.svg"
   if (size < 24) return "/brand/playin-icon-flat.svg"
   return "/brand/playin-icon.svg"
@@ -25,7 +26,7 @@ const Wordmark = ({
 }) => {
   const fontSize = size * 0.85
   const textClass =
-    tone === "onBrand"
+    tone === "onBrand" || tone === "onDark"
       ? "text-white"
       : tone === "mono"
         ? "text-current"
@@ -36,22 +37,22 @@ const Wordmark = ({
     <span
       aria-hidden
       className={cn(
-        "font-display font-extrabold tracking-tight lowercase",
+        "font-display font-extrabold leading-none tracking-tight lowercase",
         textClass
       )}
-      style={{ fontSize }}
+      style={{ fontSize, lineHeight: 1 }}
     >
       play
-      <span className="relative inline-block">
+      <span className="relative inline-block leading-none">
         ı
         <span
           aria-hidden
           className="absolute rounded-full"
           style={{
-            top: "0.03em",
+            bottom: "0.80em",
             left: "50%",
-            width: "0.19em",
-            height: "0.19em",
+            width: "0.21em",
+            height: "0.21em",
             transform: "translateX(-50%)",
             background: dotColor,
           }}
