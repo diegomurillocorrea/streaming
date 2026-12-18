@@ -669,7 +669,7 @@ export default function CardsAdminPage() {
             <header className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                 <div>
                     <h1 className="text-2xl font-bold">Tarjetas</h1>
-                    <p className="text-sm text-zinc-600 dark:text-emerald-300">
+                    <p className="text-sm text-zinc-600 dark:text-muted-foreground">
                         Administra tarjetas y los catálogos de redes de pago y tipos de
                         tarjeta.
                     </p>
@@ -680,7 +680,7 @@ export default function CardsAdminPage() {
                         <Button
                             variant="outline"
                             size="icon"
-                            className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                            className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                             onClick={loadCards}
                             disabled={loadingCards}
                         >
@@ -691,7 +691,7 @@ export default function CardsAdminPage() {
                         </Button>
 
                         <Button
-                            className="cursor-pointer bg-emerald-600 text-white hover:bg-emerald-700"
+                            className="cursor-pointer bg-brand-600 text-white hover:bg-brand-700"
                             onClick={openCreateCardModal}
                             disabled={!referencesReady}
                         >
@@ -703,14 +703,14 @@ export default function CardsAdminPage() {
                     <div className="flex gap-2">
                         <Button
                             variant="outline"
-                            className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60 text-xs"
+                            className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border text-xs"
                             onClick={openManageNetworks}
                         >
                             Gestionar redes de pago
                         </Button>
                         <Button
                             variant="outline"
-                            className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60 text-xs"
+                            className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border text-xs"
                             onClick={openManageTypes}
                         >
                             Gestionar tipos de tarjeta
@@ -723,7 +723,7 @@ export default function CardsAdminPage() {
                 <p className="text-sm text-red-600 dark:text-red-400">{cardsError}</p>
             )}
 
-            <Card className="border border-zinc-200 bg-white shadow-sm dark:border-emerald-800 dark:bg-emerald-900/60">
+            <Card className="border border-zinc-200 bg-white shadow-sm dark:border-border dark:bg-card">
                 <CardHeader>
                     <CardTitle className="text-base">Lista de tarjetas</CardTitle>
                     <CardDescription>
@@ -740,8 +740,8 @@ export default function CardsAdminPage() {
                     />
                     <TableScrollArea>
                         <table className="w-full min-w-max border-collapse text-sm">
-                            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-emerald-800 dark:bg-emerald-900">
-                                <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-emerald-300">
+                            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
+                                <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-muted-foreground">
                                     <th className="py-3.5 px-4">ID</th>
                                     <th className="py-3.5 px-4">Titular</th>
                                     <th className="py-3.5 px-4">Número de tarjeta</th>
@@ -757,7 +757,7 @@ export default function CardsAdminPage() {
                                     <tr>
                                         <td
                                             colSpan={8}
-                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300"
+                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground"
                                         >
                                             Cargando tarjetas...
                                         </td>
@@ -766,7 +766,7 @@ export default function CardsAdminPage() {
                                     <tr>
                                         <td
                                             colSpan={8}
-                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300"
+                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground"
                                         >
                                             No se encontraron tarjetas. Haz clic en &quot;Nueva
                                             tarjeta&quot; para agregar una.
@@ -776,7 +776,7 @@ export default function CardsAdminPage() {
                                     <tr>
                                         <td
                                             colSpan={8}
-                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300"
+                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground"
                                         >
                                             No hay resultados para &quot;{cardsTableSearch.trim()}&quot;.
                                         </td>
@@ -785,27 +785,27 @@ export default function CardsAdminPage() {
                                     filteredCards.map((row) => (
                                         <tr
                                             key={row.id_card}
-                                            className="border-b border-zinc-100 last:border-b-0 dark:border-emerald-900/60"
+                                            className="border-b border-zinc-100 last:border-b-0 dark:border-border"
                                         >
-                                            <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-emerald-100">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-foreground">
                                                 {row.id_card}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-emerald-50">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-foreground">
                                                 {row.owner_name}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-emerald-50">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-foreground">
                                                 {formatCardNumber(row.card_number)}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-emerald-200">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-muted-foreground">
                                                 {getNetworkName(row.id_payment_network)}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-emerald-200">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-muted-foreground">
                                                 {getCardTypeName(row.id_card_type)}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-emerald-200">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-muted-foreground">
                                                 {row.expirationDate ? expiryDbToInput(row.expirationDate) : "-"}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-emerald-200">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-muted-foreground">
                                                 {row.created_at
                                                     ? new Date(row.created_at).toLocaleString()
                                                     : "-"}
@@ -815,7 +815,7 @@ export default function CardsAdminPage() {
                                                     <Button
                                                         size="icon"
                                                         variant="outline"
-                                                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                                                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                                                         onClick={() => openEditCardModal(row)}
                                                     >
                                                         <LuPencil className="h-4 w-4" />
@@ -841,7 +841,7 @@ export default function CardsAdminPage() {
 
             {/* ---------- Card create modal ---------- */}
             <Dialog open={createCardOpen} onOpenChange={setCreateCardOpen}>
-                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <DialogHeader>
                         <DialogTitle>Nueva tarjeta</DialogTitle>
                         <DialogDescription>
@@ -883,10 +883,10 @@ export default function CardsAdminPage() {
                                 onValueChange={setFormNetworkId}
                                 disabled={savingCard || loadingRefs}
                             >
-                                <SelectTrigger className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-900 dark:border-emerald-700 dark:text-white">
+                                <SelectTrigger className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                                     <SelectValue placeholder="Seleccionar red de pago" />
                                 </SelectTrigger>
-                                <SelectContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-700 dark:text-white">
+                                <SelectContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                                     {paymentNetworks.map((network) => (
                                         <SelectItem
                                             key={network.id_payment_network}
@@ -906,10 +906,10 @@ export default function CardsAdminPage() {
                                 onValueChange={setFormCardTypeId}
                                 disabled={savingCard || loadingRefs}
                             >
-                                <SelectTrigger className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-900 dark:border-emerald-700 dark:text-white">
+                                <SelectTrigger className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                                     <SelectValue placeholder="Seleccionar tipo de tarjeta" />
                                 </SelectTrigger>
-                                <SelectContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-700 dark:text-white">
+                                <SelectContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                                     {cardTypes.map((type) => (
                                         <SelectItem
                                             key={type.id_card_type}
@@ -952,7 +952,7 @@ export default function CardsAdminPage() {
                         <Button
                             onClick={handleCreateCard}
                             disabled={savingCard}
-                            className="bg-emerald-600 text-white hover:bg-emerald-700"
+                            className="bg-brand-600 text-white hover:bg-brand-700"
                         >
                             {savingCard ? "Guardando..." : "Crear"}
                         </Button>
@@ -962,7 +962,7 @@ export default function CardsAdminPage() {
 
             {/* ---------- Card edit modal ---------- */}
             <Dialog open={editCardOpen} onOpenChange={setEditCardOpen}>
-                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <DialogHeader>
                         <DialogTitle>Editar tarjeta</DialogTitle>
                         <DialogDescription>
@@ -1002,10 +1002,10 @@ export default function CardsAdminPage() {
                                 onValueChange={setFormNetworkId}
                                 disabled={savingCard || loadingRefs}
                             >
-                                <SelectTrigger className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-900 dark:border-emerald-700 dark:text-white">
+                                <SelectTrigger className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                                     <SelectValue placeholder="Seleccionar red de pago" />
                                 </SelectTrigger>
-                                <SelectContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-700 dark:text-white">
+                                <SelectContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                                     {paymentNetworks.map((network) => (
                                         <SelectItem
                                             key={network.id_payment_network}
@@ -1025,10 +1025,10 @@ export default function CardsAdminPage() {
                                 onValueChange={setFormCardTypeId}
                                 disabled={savingCard || loadingRefs}
                             >
-                                <SelectTrigger className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-900 dark:border-emerald-700 dark:text-white">
+                                <SelectTrigger className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                                     <SelectValue placeholder="Seleccionar tipo de tarjeta" />
                                 </SelectTrigger>
-                                <SelectContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-700 dark:text-white">
+                                <SelectContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                                     {cardTypes.map((type) => (
                                         <SelectItem
                                             key={type.id_card_type}
@@ -1071,7 +1071,7 @@ export default function CardsAdminPage() {
                         <Button
                             onClick={handleUpdateCard}
                             disabled={savingCard}
-                            className="bg-emerald-600 text-white hover:bg-emerald-700"
+                            className="bg-brand-600 text-white hover:bg-brand-700"
                         >
                             {savingCard ? "Guardando..." : "Guardar cambios"}
                         </Button>
@@ -1081,12 +1081,12 @@ export default function CardsAdminPage() {
 
             {/* ---------- Card delete modal ---------- */}
             <AlertDialog open={deleteCardOpen} onOpenChange={setDeleteCardOpen}>
-                <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <AlertDialogHeader>
                         <AlertDialogTitle>Eliminar tarjeta</AlertDialogTitle>
                         <AlertDialogDescription>
                             ¿Seguro que deseas eliminar esta tarjeta de{" "}
-                            <span className="font-mono text-zinc-700 dark:text-emerald-200">
+                            <span className="font-mono text-zinc-700 dark:text-muted-foreground">
                                 {currentCard?.owner_name}
                             </span>
                             ? Esta acción no se puede deshacer.
@@ -1109,7 +1109,7 @@ export default function CardsAdminPage() {
 
             {/* ---------- Manage payment networks modal ---------- */}
             <Dialog open={manageNetworksOpen} onOpenChange={setManageNetworksOpen}>
-                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white max-w-2xl">
+                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white max-w-2xl">
                     <DialogHeader>
                         <DialogTitle>Redes de pago</DialogTitle>
                         <DialogDescription>
@@ -1137,7 +1137,7 @@ export default function CardsAdminPage() {
                                 <Button
                                     onClick={handleCreateNetwork}
                                     disabled={savingNetwork}
-                                    className="bg-emerald-600 text-white hover:bg-emerald-700"
+                                    className="bg-brand-600 text-white hover:bg-brand-700"
                                 >
                                     {savingNetwork ? "Guardando..." : "Agregar"}
                                 </Button>
@@ -1153,8 +1153,8 @@ export default function CardsAdminPage() {
                         />
                         <TableScrollArea>
                             <table className="w-full min-w-max border-collapse text-sm">
-                                <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-emerald-800 dark:bg-emerald-900">
-                                    <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-emerald-300">
+                                <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
+                                    <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-muted-foreground">
                                         <th className="py-3.5 px-4">ID</th>
                                         <th className="py-3.5 px-4">Nombre</th>
                                         <th className="py-3.5 px-4">Creado el</th>
@@ -1171,12 +1171,12 @@ export default function CardsAdminPage() {
                                         return (
                                             <tr
                                                 key={row.id_payment_network}
-                                                className="border-b border-zinc-100 last:border-b-0 dark:border-emerald-900/60"
+                                                className="border-b border-zinc-100 last:border-b-0 dark:border-border"
                                             >
-                                                <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-emerald-100">
+                                                <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-foreground">
                                                     {row.id_payment_network}
                                                 </td>
-                                                <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-emerald-50">
+                                                <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-foreground">
                                                     {isEditing ? (
                                                         <Input
                                                             value={editingNetworkName}
@@ -1189,7 +1189,7 @@ export default function CardsAdminPage() {
                                                         row.name
                                                     )}
                                                 </td>
-                                                <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-emerald-200">
+                                                <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-muted-foreground">
                                                     {row.created_at
                                                         ? new Date(row.created_at).toLocaleString()
                                                         : "-"}
@@ -1201,7 +1201,7 @@ export default function CardsAdminPage() {
                                                                 <Button
                                                                     size="sm"
                                                                     variant="outline"
-                                                                    className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                                                                    className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                                                                     onClick={handleUpdateNetwork}
                                                                     disabled={savingNetwork}
                                                                 >
@@ -1221,7 +1221,7 @@ export default function CardsAdminPage() {
                                                                 <Button
                                                                     size="icon"
                                                                     variant="outline"
-                                                                    className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                                                                    className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                                                                     onClick={() => startEditNetwork(row)}
                                                                 >
                                                                     <LuPencil className="h-4 w-4" />
@@ -1252,12 +1252,12 @@ export default function CardsAdminPage() {
                 open={networkDeleteOpen}
                 onOpenChange={setNetworkDeleteOpen}
             >
-                <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <AlertDialogHeader>
                         <AlertDialogTitle>Eliminar red de pago</AlertDialogTitle>
                         <AlertDialogDescription>
                             ¿Seguro que deseas eliminar{" "}
-                            <span className="font-mono text-zinc-700 dark:text-emerald-200">
+                            <span className="font-mono text-zinc-700 dark:text-muted-foreground">
                                 {networkToDelete?.name}
                             </span>
                             ? Esta acción no se puede deshacer y puede fallar si hay
@@ -1281,7 +1281,7 @@ export default function CardsAdminPage() {
 
             {/* ---------- Manage card types modal ---------- */}
             <Dialog open={manageTypesOpen} onOpenChange={setManageTypesOpen}>
-                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white max-w-2xl">
+                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white max-w-2xl">
                     <DialogHeader>
                         <DialogTitle>Tipos de tarjeta</DialogTitle>
                         <DialogDescription>
@@ -1308,7 +1308,7 @@ export default function CardsAdminPage() {
                                 <Button
                                     onClick={handleCreateType}
                                     disabled={savingType}
-                                    className="bg-emerald-600 text-white hover:bg-emerald-700"
+                                    className="bg-brand-600 text-white hover:bg-brand-700"
                                 >
                                     {savingType ? "Guardando..." : "Agregar"}
                                 </Button>
@@ -1324,8 +1324,8 @@ export default function CardsAdminPage() {
                         />
                         <TableScrollArea>
                             <table className="w-full min-w-max border-collapse text-sm">
-                                <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-emerald-800 dark:bg-emerald-900">
-                                    <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-emerald-300">
+                                <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
+                                    <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-muted-foreground">
                                         <th className="py-3.5 px-4">ID</th>
                                         <th className="py-3.5 px-4">Nombre</th>
                                         <th className="py-3.5 px-4">Creado el</th>
@@ -1341,12 +1341,12 @@ export default function CardsAdminPage() {
                                         return (
                                             <tr
                                                 key={row.id_card_type}
-                                                className="border-b border-zinc-100 last:border-b-0 dark:border-emerald-900/60"
+                                                className="border-b border-zinc-100 last:border-b-0 dark:border-border"
                                             >
-                                                <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-emerald-100">
+                                                <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-foreground">
                                                     {row.id_card_type}
                                                 </td>
-                                                <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-emerald-50">
+                                                <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-foreground">
                                                     {isEditing ? (
                                                         <Input
                                                             value={editingTypeName}
@@ -1359,7 +1359,7 @@ export default function CardsAdminPage() {
                                                         row.name
                                                     )}
                                                 </td>
-                                                <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-emerald-200">
+                                                <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-muted-foreground">
                                                     {row.created_at
                                                         ? new Date(row.created_at).toLocaleString()
                                                         : "-"}
@@ -1371,7 +1371,7 @@ export default function CardsAdminPage() {
                                                                 <Button
                                                                     size="sm"
                                                                     variant="outline"
-                                                                    className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                                                                    className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                                                                     onClick={handleUpdateType}
                                                                     disabled={savingType}
                                                                 >
@@ -1391,7 +1391,7 @@ export default function CardsAdminPage() {
                                                                 <Button
                                                                     size="icon"
                                                                     variant="outline"
-                                                                    className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                                                                    className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                                                                     onClick={() => startEditType(row)}
                                                                 >
                                                                     <LuPencil className="h-4 w-4" />
@@ -1419,12 +1419,12 @@ export default function CardsAdminPage() {
             </Dialog>
 
             <AlertDialog open={typeDeleteOpen} onOpenChange={setTypeDeleteOpen}>
-                <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <AlertDialogHeader>
                         <AlertDialogTitle>Eliminar tipo de tarjeta</AlertDialogTitle>
                         <AlertDialogDescription>
                             ¿Seguro que deseas eliminar{" "}
-                            <span className="font-mono text-zinc-700 dark:text-emerald-200">
+                            <span className="font-mono text-zinc-700 dark:text-muted-foreground">
                                 {typeToDelete?.name}
                             </span>
                             ? Esta acción no se puede deshacer y puede fallar si hay

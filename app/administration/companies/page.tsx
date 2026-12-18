@@ -240,7 +240,7 @@ export default function CompaniesAdminPage() {
             <header className="flex items-center justify-between gap-4">
                 <div>
                     <h1 className="text-2xl font-bold">Empresas</h1>
-                    <p className="text-sm text-zinc-600 dark:text-emerald-300">
+                    <p className="text-sm text-zinc-600 dark:text-muted-foreground">
                         Administra las empresas vinculadas a tus suscripciones.
                     </p>
                 </div>
@@ -249,7 +249,7 @@ export default function CompaniesAdminPage() {
                     <Button
                         variant="outline"
                         size="icon"
-                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                         onClick={loadCompanies}
                         disabled={loading}
                     >
@@ -259,7 +259,7 @@ export default function CompaniesAdminPage() {
                     </Button>
 
                     <Button
-                        className="cursor-pointer bg-emerald-600 text-white hover:bg-emerald-700"
+                        className="cursor-pointer bg-brand-600 text-white hover:bg-brand-700"
                         onClick={openCreateModal}
                     >
                         <LuPlus className="mr-2 h-4 w-4" />
@@ -272,7 +272,7 @@ export default function CompaniesAdminPage() {
                 <p className="text-sm text-red-600 dark:text-red-400">{globalError}</p>
             )}
 
-            <Card className="border border-zinc-200 bg-white shadow-sm dark:border-emerald-800 dark:bg-emerald-900/60">
+            <Card className="border border-zinc-200 bg-white shadow-sm dark:border-border dark:bg-card">
                 <CardHeader>
                     <CardTitle className="text-base">Lista de empresas</CardTitle>
                     <CardDescription>
@@ -289,8 +289,8 @@ export default function CompaniesAdminPage() {
                     />
                     <TableScrollArea>
                         <table className="w-full min-w-max border-collapse text-sm">
-                            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-emerald-800 dark:bg-emerald-900">
-                                <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-emerald-300">
+                            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
+                                <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-muted-foreground">
                                     <th className="py-3.5 px-4">ID</th>
                                     <th className="py-3.5 px-4">Nombre de empresa</th>
                                     <th className="py-3.5 px-4 text-right">
@@ -305,7 +305,7 @@ export default function CompaniesAdminPage() {
                                     <tr>
                                         <td
                                             colSpan={5}
-                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300"
+                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground"
                                         >
                                             Cargando empresas...
                                         </td>
@@ -314,7 +314,7 @@ export default function CompaniesAdminPage() {
                                     <tr>
                                         <td
                                             colSpan={5}
-                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300"
+                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground"
                                         >
                                             No se encontraron empresas. Haz clic en &quot;Nueva
                                             empresa&quot; para agregar una.
@@ -324,7 +324,7 @@ export default function CompaniesAdminPage() {
                                     <tr>
                                         <td
                                             colSpan={5}
-                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-emerald-300"
+                                            className="py-8 px-4 text-center text-sm text-zinc-500 dark:text-muted-foreground"
                                         >
                                             No hay resultados para &quot;{tableSearch.trim()}&quot;.
                                         </td>
@@ -333,15 +333,15 @@ export default function CompaniesAdminPage() {
                                     filteredCompanies.map((row) => (
                                         <tr
                                             key={row.id_company}
-                                            className="border-b border-zinc-100 last:border-b-0 dark:border-emerald-900/60"
+                                            className="border-b border-zinc-100 last:border-b-0 dark:border-border"
                                         >
-                                            <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-emerald-100">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-foreground">
                                                 {row.id_company}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-emerald-50">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-900 dark:text-foreground">
                                                 {row.company_name}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-right text-zinc-600 dark:text-emerald-200">
+                                            <td className="py-3.5 px-4 align-middle text-right text-zinc-600 dark:text-muted-foreground">
                                                 {row.membership_monthly_cost !==
                                                     null &&
                                                 row.membership_monthly_cost !==
@@ -351,7 +351,7 @@ export default function CompaniesAdminPage() {
                                                       ).toFixed(2)}`
                                                     : "-"}
                                             </td>
-                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-emerald-200">
+                                            <td className="py-3.5 px-4 align-middle text-zinc-600 dark:text-muted-foreground">
                                                 {row.created_at
                                                     ? new Date(row.created_at).toLocaleString()
                                                     : "-"}
@@ -361,7 +361,7 @@ export default function CompaniesAdminPage() {
                                                     <Button
                                                         size="icon"
                                                         variant="outline"
-                                                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-emerald-400/60"
+                                                        className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
                                                         onClick={() => openEditModal(row)}
                                                     >
                                                         <LuPencil className="h-4 w-4" />
@@ -387,7 +387,7 @@ export default function CompaniesAdminPage() {
 
             {/* Create modal */}
             <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <DialogHeader>
                         <DialogTitle>Nueva empresa</DialogTitle>
                         <DialogDescription>
@@ -413,12 +413,12 @@ export default function CompaniesAdminPage() {
                             </Label>
                             <p
                                 id="new-membership-cost-hint"
-                                className="text-xs text-zinc-500 dark:text-emerald-400"
+                                className="text-xs text-zinc-500 dark:text-brand-400"
                             >
                                 Lo que cuesta comprar la membresía mensual en la plataforma.
                             </p>
                             <div className="flex items-center gap-1">
-                                <span className="text-sm text-zinc-600 dark:text-emerald-200">
+                                <span className="text-sm text-zinc-600 dark:text-muted-foreground">
                                     $
                                 </span>
                                 <Input
@@ -449,7 +449,7 @@ export default function CompaniesAdminPage() {
                         <Button
                             onClick={handleCreate}
                             disabled={saving}
-                            className="bg-emerald-600 text-white hover:bg-emerald-700"
+                            className="bg-brand-600 text-white hover:bg-brand-700"
                         >
                             {saving ? "Guardando..." : "Crear"}
                         </Button>
@@ -459,7 +459,7 @@ export default function CompaniesAdminPage() {
 
             {/* Edit modal */}
             <Dialog open={editOpen} onOpenChange={setEditOpen}>
-                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <DialogHeader>
                         <DialogTitle>Editar empresa</DialogTitle>
                         <DialogDescription>
@@ -484,12 +484,12 @@ export default function CompaniesAdminPage() {
                             </Label>
                             <p
                                 id="edit-membership-cost-hint"
-                                className="text-xs text-zinc-500 dark:text-emerald-400"
+                                className="text-xs text-zinc-500 dark:text-brand-400"
                             >
                                 Lo que cuesta comprar la membresía mensual en la plataforma.
                             </p>
                             <div className="flex items-center gap-1">
-                                <span className="text-sm text-zinc-600 dark:text-emerald-200">
+                                <span className="text-sm text-zinc-600 dark:text-muted-foreground">
                                     $
                                 </span>
                                 <Input
@@ -520,7 +520,7 @@ export default function CompaniesAdminPage() {
                         <Button
                             onClick={handleUpdate}
                             disabled={saving}
-                            className="bg-emerald-600 text-white hover:bg-emerald-700"
+                            className="bg-brand-600 text-white hover:bg-brand-700"
                         >
                             {saving ? "Guardando..." : "Guardar cambios"}
                         </Button>
@@ -530,12 +530,12 @@ export default function CompaniesAdminPage() {
 
             {/* Delete modal */}
             <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
-                <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-white">
+                <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-white">
                     <AlertDialogHeader>
                         <AlertDialogTitle>Eliminar empresa</AlertDialogTitle>
                         <AlertDialogDescription>
                             ¿Seguro que deseas eliminar{" "}
-                            <span className="font-mono text-zinc-700 dark:text-emerald-200">
+                            <span className="font-mono text-zinc-700 dark:text-muted-foreground">
                                 {currentCompany?.company_name}
                             </span>
                             ? Esta acción no se puede deshacer.

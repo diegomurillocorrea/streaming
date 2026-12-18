@@ -588,7 +588,7 @@ export default function AdministrationDashboardPage() {
     <div className="mx-auto flex flex-col gap-8">
       <header className="space-y-2">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-700 dark:bg-card dark:text-muted-foreground">
             <LayoutDashboard className="h-5 w-5" aria-hidden />
           </span>
           <div>
@@ -654,7 +654,7 @@ export default function AdministrationDashboardPage() {
                     {label}
                   </CardDescription>
                   <Icon
-                    className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
+                    className="h-4 w-4 shrink-0 text-brand-600 dark:text-muted-foreground"
                     aria-hidden
                   />
                 </div>
@@ -689,7 +689,7 @@ export default function AdministrationDashboardPage() {
                   Cobros pendientes (próximas fechas)
                 </h2>
                 <span
-                  className="inline-flex shrink-0 items-center rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-900 dark:border-emerald-400/40 dark:bg-emerald-950/70 dark:text-emerald-100"
+                  className="inline-flex shrink-0 items-center rounded-full border border-brand-500/35 bg-brand-500/12 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-900 dark:border-border dark:bg-card dark:text-foreground"
                   aria-label={`Período activo para esta tabla: ${monthLabel}`}
                 >
                   Mes: {monthLabel}
@@ -711,8 +711,8 @@ export default function AdministrationDashboardPage() {
 
         <TableScrollArea>
           <table className="w-full border-collapse text-left text-sm min-w-[max(100%,36rem)]">
-            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-emerald-950 dark:bg-emerald-950">
-              <tr className="text-xs font-semibold uppercase text-zinc-500 dark:text-emerald-50">
+            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
+              <tr className="text-xs font-semibold uppercase text-zinc-500 dark:text-foreground">
                 <th className="px-4 py-3.5">Cliente</th>
                 <th className="px-4 py-3.5">Cuenta</th>
                 <th className="px-4 py-3.5">Teléfono</th>
@@ -760,7 +760,7 @@ export default function AdministrationDashboardPage() {
                 upcomingRows.map((row) => (
                   <tr
                     key={row.id_subscription}
-                    className="border-b border-zinc-100 last:border-b-0 dark:border-emerald-900/60"
+                    className="border-b border-zinc-100 last:border-b-0 dark:border-border"
                   >
                     <td className="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-50">
                       {row.clientLabel}
@@ -776,13 +776,13 @@ export default function AdministrationDashboardPage() {
                         ? "—"
                         : formatMoney(row.monthlyPriceDue)}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-zinc-800 dark:text-emerald-100">
+                    <td className="whitespace-nowrap px-4 py-3 text-zinc-800 dark:text-foreground">
                       <span className="font-medium">{row.pendingMonthLabel}</span>
                     </td>
                     <td
                       className={`whitespace-nowrap px-4 py-3 tabular-nums font-medium ${
                         row.fechaDePagoIso
-                          ? "text-zinc-900 dark:text-emerald-50"
+                          ? "text-zinc-900 dark:text-foreground"
                           : "text-amber-800 dark:text-amber-200"
                       }`}
                     >
@@ -794,7 +794,7 @@ export default function AdministrationDashboardPage() {
                           href={row.notifyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-sm font-medium text-emerald-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:text-emerald-300 dark:focus-visible:outline-emerald-400"
+                          className="text-sm font-medium text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-muted-foreground dark:focus-visible:outline-brand-400"
                           aria-label={`Enviar notificación de pago a ${row.clientLabel}`}
                         >
                           Enviar notificación
@@ -808,7 +808,7 @@ export default function AdministrationDashboardPage() {
                     <td className="px-4 py-3 text-right">
                       <Link
                         href={`/administration/subscriptions/${row.id_account}`}
-                        className="text-sm font-medium text-emerald-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:text-emerald-300 dark:focus-visible:outline-emerald-400"
+                        className="text-sm font-medium text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-muted-foreground dark:focus-visible:outline-brand-400"
                       >
                         Ver suscripción
                       </Link>
@@ -823,7 +823,7 @@ export default function AdministrationDashboardPage() {
 
       <section aria-labelledby="profiles-heading" className="space-y-4">
         <div className="flex flex-wrap items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700 dark:bg-card dark:text-muted-foreground">
             <Users className="h-5 w-5" aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
@@ -856,8 +856,8 @@ export default function AdministrationDashboardPage() {
 
         <TableScrollArea>
           <table className="w-full border-collapse text-left text-sm min-w-[max(100%,36rem)]">
-            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-emerald-950 dark:bg-emerald-950">
-              <tr className="text-xs font-semibold uppercase text-zinc-500 dark:text-emerald-50">
+            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
+              <tr className="text-xs font-semibold uppercase text-zinc-500 dark:text-foreground">
                 <th className="px-4 py-3.5">Cliente</th>
                 <th className="px-4 py-3.5">Cuenta</th>
                 <th className="px-4 py-3.5">Teléfono</th>
@@ -904,7 +904,7 @@ export default function AdministrationDashboardPage() {
                 filteredProfileRows.map((row) => (
                   <tr
                     key={row.id_subscription}
-                    className="border-b border-zinc-100 last:border-b-0 dark:border-emerald-900/60"
+                    className="border-b border-zinc-100 last:border-b-0 dark:border-border"
                   >
                     <td className="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-50">
                       {row.clientLabel}
@@ -926,7 +926,7 @@ export default function AdministrationDashboardPage() {
                     <td className="px-4 py-3 text-right">
                       <Link
                         href={`/administration/subscriptions/${row.id_account}`}
-                        className="text-sm font-medium text-emerald-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:text-emerald-300 dark:focus-visible:outline-emerald-400"
+                        className="text-sm font-medium text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-muted-foreground dark:focus-visible:outline-brand-400"
                       >
                         Ver suscripción
                       </Link>
