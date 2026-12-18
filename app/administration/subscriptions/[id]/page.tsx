@@ -66,10 +66,10 @@ export default async function AccountSubscriptionsPage({
   if (!rawAccountId) {
     return (
       <main className="mx-auto space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-muted-foreground">
+        <p className="text-[13px] font-medium text-muted-foreground">
           Suscripciones
         </p>
-        <h1 className="text-2xl font-bold">Cuenta no encontrada</h1>
+        <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground md:text-[30px]">Cuenta no encontrada</h1>
         <p className="text-sm text-zinc-600 dark:text-muted-foreground">
           No se proporcionó un id de cuenta en la URL. Usa una ruta como{" "}
           <code className="rounded bg-zinc-100 px-1 py-0.5 text-xs dark:bg-muted">
@@ -86,10 +86,10 @@ export default async function AccountSubscriptionsPage({
   if (Number.isNaN(accountId)) {
     return (
       <main className="mx-auto space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-muted-foreground">
+        <p className="text-[13px] font-medium text-muted-foreground">
           Suscripciones
         </p>
-        <h1 className="text-2xl font-bold">Id de cuenta inválido</h1>
+        <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground md:text-[30px]">Id de cuenta inválido</h1>
         <p className="text-sm text-zinc-600 dark:text-muted-foreground">
           El id de cuenta <code>{String(rawAccountId)}</code> no es válido.
         </p>
@@ -201,10 +201,10 @@ export default async function AccountSubscriptionsPage({
   if (accountError || !accountData) {
     return (
       <main className="mx-auto space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-muted-foreground">
+        <p className="text-[13px] font-medium text-muted-foreground">
           Suscripciones
         </p>
-        <h1 className="text-2xl font-bold">Cuenta no encontrada</h1>
+        <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground md:text-[30px]">Cuenta no encontrada</h1>
         <p className="text-sm text-zinc-600 dark:text-muted-foreground">
           No existe una cuenta con el id {accountId} o no tienes permiso para verla.
         </p>
@@ -223,10 +223,10 @@ export default async function AccountSubscriptionsPage({
       accountData.account_name?.trim() || `Cuenta ${accountId}`
     return (
       <main className="mx-auto max-w-lg space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-muted-foreground">
+        <p className="text-[13px] font-medium text-muted-foreground">
           Suscripciones
         </p>
-        <h1 className="text-2xl font-bold text-zinc-900 dark:text-foreground">
+        <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground md:text-[30px]">
           Completa la cuenta para continuar
         </h1>
         <p className="text-sm text-zinc-600 dark:text-muted-foreground">
@@ -252,7 +252,7 @@ export default async function AccountSubscriptionsPage({
     console.error("subscriptions query error =>", subscriptionsError)
     return (
       <main className="mx-auto space-y-4">
-        <h1 className="text-2xl font-bold">Error al cargar suscripciones</h1>
+        <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground md:text-[30px]">Error al cargar suscripciones</h1>
         <p className="text-sm text-zinc-600 dark:text-muted-foreground">
           No se pudieron cargar los datos. Intenta nuevamente más tarde.
         </p>
@@ -345,7 +345,7 @@ export default async function AccountSubscriptionsPage({
             Cuentas
           </Link>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-foreground md:text-3xl">
+            <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground md:text-[30px]">
               {accountName}
             </h1>
             {serviceName !== "-" && (
@@ -354,7 +354,7 @@ export default async function AccountSubscriptionsPage({
               </span>
             )}
           </div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-muted-foreground">
+          <p className="text-[13px] font-medium text-muted-foreground">
             Suscripción
           </p>
         </div>
@@ -376,7 +376,7 @@ export default async function AccountSubscriptionsPage({
             <dl className="space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 space-y-1">
-                  <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-muted-foreground">
+                  <dt className="text-[13px] font-medium text-muted-foreground">
                     Correo
                   </dt>
                   <dd className="break-all text-sm font-medium text-zinc-900 dark:text-foreground">
@@ -393,7 +393,7 @@ export default async function AccountSubscriptionsPage({
               </div>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 space-y-1">
-                  <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-muted-foreground">
+                  <dt className="text-[13px] font-medium text-muted-foreground">
                     Contraseña
                   </dt>
                   <dd className="break-all font-mono text-sm font-medium text-zinc-900 dark:text-foreground">
@@ -425,7 +425,7 @@ export default async function AccountSubscriptionsPage({
           <CardContent>
             <dl className="space-y-3">
               <div className="space-y-1">
-                <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-muted-foreground">
+                <dt className="text-[13px] font-medium text-muted-foreground">
                   Fecha de pago
                 </dt>
                 <dd className="text-sm font-medium text-zinc-900 dark:text-foreground">
@@ -433,7 +433,7 @@ export default async function AccountSubscriptionsPage({
                 </dd>
               </div>
               <div className="space-y-1">
-                <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-muted-foreground">
+                <dt className="text-[13px] font-medium text-muted-foreground">
                   Costo membresía (mensual)
                 </dt>
                 <dd className="text-sm font-medium text-zinc-900 dark:text-foreground">
@@ -443,7 +443,7 @@ export default async function AccountSubscriptionsPage({
                 </dd>
               </div>
               <div className="space-y-1">
-                <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-muted-foreground">
+                <dt className="text-[13px] font-medium text-muted-foreground">
                   Precio al cliente
                 </dt>
                 <dd className="text-sm font-medium text-zinc-900 dark:text-foreground">
@@ -456,7 +456,7 @@ export default async function AccountSubscriptionsPage({
                 </p>
               </div>
               <div className="space-y-1">
-                <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-muted-foreground">
+                <dt className="text-[13px] font-medium text-muted-foreground">
                   Cupos máximos
                 </dt>
                 <dd className="text-sm font-medium tabular-nums text-zinc-900 dark:text-foreground">

@@ -241,7 +241,7 @@ export default function AdminAccountsPage() {
     <main className="mx-auto space-y-4">
       <header className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Cuentas</h1>
+          <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground md:text-[30px]">Cuentas</h1>
           <p className="text-sm text-zinc-600 dark:text-muted-foreground">
             Administra todas las cuentas de streaming y su información asociada.
           </p>
@@ -297,7 +297,7 @@ export default function AdminAccountsPage() {
           <TableScrollArea>
             <table className="w-full min-w-max border-collapse text-sm">
               <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
-                <tr className="text-left text-xs font-semibold uppercase text-zinc-500 dark:text-muted-foreground">
+                <tr className="text-left text-xs font-medium text-muted-foreground">
                   <th className="py-3.5 px-4">ID</th>
                   <th className="py-3.5 px-4">Nombre de cuenta</th>
                   <th className="py-3.5 px-4">Servicio</th>

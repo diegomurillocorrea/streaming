@@ -808,7 +808,7 @@ export function SubscriptionRow({
         <div className="space-y-1.5">
           <Label
             htmlFor={`user-${row.id_subscription}`}
-            className="text-xs font-medium text-zinc-500 dark:text-zinc-400"
+            className="text-[13px] font-medium text-muted-foreground"
           >
             Usuario
           </Label>
@@ -829,7 +829,7 @@ export function SubscriptionRow({
           <div className="space-y-1.5">
             <Label
               htmlFor={`pin-${row.id_subscription}`}
-              className="text-xs font-medium text-zinc-500 dark:text-zinc-400"
+              className="text-[13px] font-medium text-muted-foreground"
             >
               PIN
             </Label>
@@ -852,7 +852,7 @@ export function SubscriptionRow({
         <div className="space-y-1.5">
           <Label
             htmlFor={`start-${row.id_subscription}`}
-            className="text-xs font-medium text-zinc-500 dark:text-zinc-400"
+            className="text-[13px] font-medium text-muted-foreground"
           >
             Inicio de servicio
           </Label>
@@ -874,7 +874,7 @@ export function SubscriptionRow({
         <div className="space-y-1.5">
           <Label
             htmlFor={`period-${row.id_subscription}`}
-            className="text-xs font-medium text-zinc-500 dark:text-zinc-400"
+            className="text-[13px] font-medium text-muted-foreground"
           >
             Período restante (meses)
           </Label>
@@ -895,7 +895,7 @@ export function SubscriptionRow({
         <div className="space-y-1.5">
           <Label
             htmlFor={`pay-date-${row.id_subscription}`}
-            className="text-xs font-medium text-zinc-500 dark:text-zinc-400"
+            className="text-[13px] font-medium text-muted-foreground"
           >
             Fecha de pago
           </Label>
@@ -914,7 +914,7 @@ export function SubscriptionRow({
         <div className="space-y-1.5">
           <Label
             htmlFor={`bank-${row.id_subscription}`}
-            className="text-xs font-medium text-zinc-500 dark:text-zinc-400"
+            className="text-[13px] font-medium text-muted-foreground"
           >
             Método de pago
           </Label>
@@ -947,7 +947,7 @@ export function SubscriptionRow({
         <div className="space-y-1.5">
           <Label
             htmlFor={`amount-${row.id_subscription}`}
-            className="text-xs font-medium text-zinc-500 dark:text-zinc-400"
+            className="text-[13px] font-medium text-muted-foreground"
           >
             Monto del pago
           </Label>
@@ -974,7 +974,7 @@ export function SubscriptionRow({
         </div>
 
         <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
-          <Label className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <Label className="text-[13px] font-medium text-muted-foreground">
             Comprobante
           </Label>
           <div className="flex flex-wrap items-center gap-2">

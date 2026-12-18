@@ -90,48 +90,48 @@ export const AccountSubscriptionsPanel = ({
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         <div className="rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <p className="text-[13px] font-medium text-muted-foreground">
             Cupos usados
           </p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">
+          <p className="mt-1 font-display text-3xl font-bold tabular-nums tracking-tight text-foreground">
             {subscriptionCount}/{maxClients}
           </p>
         </div>
         <div className="rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <p className="text-[13px] font-medium text-muted-foreground">
             Confirmados
           </p>
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-500">
             Monto + comprobante
           </p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
+          <p className="mt-1 font-display text-3xl font-bold tabular-nums tracking-tight text-emerald-700 dark:text-emerald-400">
             {confirmedCount}
           </p>
         </div>
         <div className="rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <p className="text-[13px] font-medium text-muted-foreground">
             Sin comprobante
           </p>
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-500">
             Monto registrado
           </p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-sky-700 dark:text-sky-300">
+          <p className="mt-1 font-display text-3xl font-bold tabular-nums tracking-tight text-sky-700 dark:text-sky-300">
             {registeredCount}
           </p>
         </div>
         <div className="rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <p className="text-[13px] font-medium text-muted-foreground">
             Pendientes
           </p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-amber-700 dark:text-amber-300">
+          <p className="mt-1 font-display text-3xl font-bold tabular-nums tracking-tight text-amber-700 dark:text-amber-300">
             {pendingCount}
           </p>
         </div>
         <div className="rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          <p className="text-[13px] font-medium text-muted-foreground">
             Cupos libres
           </p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">
+          <p className="mt-1 font-display text-3xl font-bold tabular-nums tracking-tight text-foreground">
             {emptySlots}
           </p>
         </div>

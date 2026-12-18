@@ -588,11 +588,11 @@ export default function AdministrationDashboardPage() {
     <div className="mx-auto flex flex-col gap-8">
       <header className="space-y-2">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-700 dark:bg-card dark:text-muted-foreground">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300">
             <LayoutDashboard className="h-5 w-5" aria-hidden />
           </span>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground md:text-[30px]">
               Dashboard
             </h1>
             <p className="text-sm text-zinc-600 dark:text-zinc-400">
@@ -607,7 +607,7 @@ export default function AdministrationDashboardPage() {
           <div>
             <h2
               id="metrics-heading"
-              className="text-lg font-semibold text-zinc-900 dark:text-zinc-50"
+              className="text-lg font-semibold text-foreground"
             >
               Métricas
             </h2>
@@ -650,15 +650,14 @@ export default function AdministrationDashboardPage() {
             >
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">
-                  <CardDescription className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                  <CardDescription className="text-[13px] font-medium text-muted-foreground">
                     {label}
                   </CardDescription>
-                  <Icon
-                    className="h-4 w-4 shrink-0 text-brand-600 dark:text-muted-foreground"
-                    aria-hidden
-                  />
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300">
+                    <Icon className="h-4 w-4" aria-hidden />
+                  </span>
                 </div>
-                <CardTitle className="text-3xl font-bold tabular-nums text-zinc-900 dark:text-zinc-50">
+                <CardTitle className="font-display text-3xl font-bold tabular-nums tracking-tight text-foreground">
                   {isLoadingUi ? (
                     <span className="inline-block h-9 w-16 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-700" />
                   ) : (
@@ -684,7 +683,7 @@ export default function AdministrationDashboardPage() {
               <div className="flex flex-wrap items-center gap-2 gap-y-2">
                 <h2
                   id="upcoming-payments-heading"
-                  className="text-lg font-semibold text-zinc-900 dark:text-zinc-50"
+                  className="text-lg font-semibold text-foreground"
                 >
                   Cobros pendientes (próximas fechas)
                 </h2>
@@ -712,7 +711,7 @@ export default function AdministrationDashboardPage() {
         <TableScrollArea>
           <table className="w-full border-collapse text-left text-sm min-w-[max(100%,36rem)]">
             <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
-              <tr className="text-xs font-semibold uppercase text-zinc-500 dark:text-foreground">
+              <tr className="text-xs font-medium text-muted-foreground">
                 <th className="px-4 py-3.5">Cliente</th>
                 <th className="px-4 py-3.5">Cuenta</th>
                 <th className="px-4 py-3.5">Teléfono</th>
@@ -823,13 +822,13 @@ export default function AdministrationDashboardPage() {
 
       <section aria-labelledby="profiles-heading" className="space-y-4">
         <div className="flex flex-wrap items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700 dark:bg-card dark:text-muted-foreground">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300">
             <Users className="h-5 w-5" aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
             <h2
               id="profiles-heading"
-              className="text-lg font-semibold text-zinc-900 dark:text-zinc-50"
+              className="text-lg font-semibold text-foreground"
             >
               Perfiles de todas las cuentas
             </h2>
@@ -857,7 +856,7 @@ export default function AdministrationDashboardPage() {
         <TableScrollArea>
           <table className="w-full border-collapse text-left text-sm min-w-[max(100%,36rem)]">
             <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
-              <tr className="text-xs font-semibold uppercase text-zinc-500 dark:text-foreground">
+              <tr className="text-xs font-medium text-muted-foreground">
                 <th className="px-4 py-3.5">Cliente</th>
                 <th className="px-4 py-3.5">Cuenta</th>
                 <th className="px-4 py-3.5">Teléfono</th>

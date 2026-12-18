@@ -338,11 +338,11 @@ export default function MonthlyFinancePage() {
       <header className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-700 dark:bg-card dark:text-muted-foreground">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-300">
               <Wallet className="h-5 w-5" aria-hidden />
             </span>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+              <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground md:text-[30px]">
                 Finanzas del mes
               </h1>
               <p className="text-sm text-zinc-600 dark:text-zinc-400">
@@ -392,7 +392,7 @@ export default function MonthlyFinancePage() {
       >
         <h2
           id="finance-kpis-heading"
-          className="text-lg font-semibold text-zinc-900 dark:text-zinc-50"
+          className="text-lg font-semibold text-foreground"
         >
           Resumen
         </h2>
@@ -400,10 +400,10 @@ export default function MonthlyFinancePage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Card className="border-zinc-200/80 dark:border-zinc-800">
             <CardHeader className="pb-2">
-              <CardDescription className="text-xs font-medium uppercase tracking-wide">
+              <CardDescription className="text-[13px] font-medium text-muted-foreground">
                 Cobrado (registrado)
               </CardDescription>
-              <CardTitle className="text-2xl font-bold tabular-nums">
+              <CardTitle className="font-display text-3xl font-bold tabular-nums tracking-tight">
                 {isLoadingUi ? (
                   <span className="inline-block h-9 w-28 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-700" />
                 ) : (
@@ -415,10 +415,10 @@ export default function MonthlyFinancePage() {
 
           <Card className="border-zinc-200/80 dark:border-zinc-800">
             <CardHeader className="pb-2">
-              <CardDescription className="text-xs font-medium uppercase tracking-wide">
+              <CardDescription className="text-[13px] font-medium text-muted-foreground">
                 Costo membresías
               </CardDescription>
-              <CardTitle className="text-2xl font-bold tabular-nums text-zinc-800 dark:text-zinc-100">
+              <CardTitle className="font-display text-3xl font-bold tabular-nums tracking-tight text-foreground">
                 {isLoadingUi ? (
                   <span className="inline-block h-9 w-28 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-700" />
                 ) : (
@@ -443,7 +443,7 @@ export default function MonthlyFinancePage() {
           >
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between gap-2">
-                <CardDescription className="text-xs font-medium uppercase tracking-wide">
+                <CardDescription className="text-[13px] font-medium text-muted-foreground">
                   Resultado del mes
                 </CardDescription>
                 {!isLoadingUi &&
@@ -460,7 +460,7 @@ export default function MonthlyFinancePage() {
                   ))}
               </div>
               <CardTitle
-                className={`text-2xl font-bold tabular-nums ${
+                className={`font-display text-3xl font-bold tabular-nums tracking-tight ${
                   !isLoadingUi && netResult >= 0
                     ? "text-emerald-700 dark:text-emerald-400"
                     : !isLoadingUi
@@ -484,10 +484,10 @@ export default function MonthlyFinancePage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Card className="border-zinc-200/80 dark:border-zinc-800">
             <CardHeader className="pb-2">
-              <CardDescription className="text-xs font-medium uppercase tracking-wide">
+              <CardDescription className="text-[13px] font-medium text-muted-foreground">
                 Clientes pagados
               </CardDescription>
-              <CardTitle className="text-3xl font-bold tabular-nums">
+              <CardTitle className="font-display text-3xl font-bold tabular-nums tracking-tight text-foreground">
                 {isLoadingUi ? (
                   <span className="inline-block h-9 w-12 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-700" />
                 ) : (
@@ -503,10 +503,10 @@ export default function MonthlyFinancePage() {
 
           <Card className="border-zinc-200/80 dark:border-zinc-800">
             <CardHeader className="pb-2">
-              <CardDescription className="text-xs font-medium uppercase tracking-wide">
+              <CardDescription className="text-[13px] font-medium text-muted-foreground">
                 Clientes pendientes
               </CardDescription>
-              <CardTitle className="text-3xl font-bold tabular-nums text-amber-800 dark:text-amber-200">
+              <CardTitle className="font-display text-3xl font-bold tabular-nums tracking-tight text-amber-800 dark:text-amber-200">
                 {isLoadingUi ? (
                   <span className="inline-block h-9 w-12 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-700" />
                 ) : (
@@ -522,10 +522,10 @@ export default function MonthlyFinancePage() {
 
           <Card className="border-zinc-200/80 dark:border-zinc-800">
             <CardHeader className="pb-2">
-              <CardDescription className="text-xs font-medium uppercase tracking-wide">
+              <CardDescription className="text-[13px] font-medium text-muted-foreground">
                 Si todos pagaran
               </CardDescription>
-              <CardTitle className="text-2xl font-bold tabular-nums">
+              <CardTitle className="font-display text-3xl font-bold tabular-nums tracking-tight">
                 {isLoadingUi ? (
                   <span className="inline-block h-9 w-28 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-700" />
                 ) : (
@@ -541,10 +541,10 @@ export default function MonthlyFinancePage() {
 
           <Card className="border-zinc-200/80 dark:border-zinc-800">
             <CardHeader className="pb-2">
-              <CardDescription className="text-xs font-medium uppercase tracking-wide">
+              <CardDescription className="text-[13px] font-medium text-muted-foreground">
                 Cuentas nuevas
               </CardDescription>
-              <CardTitle className="text-3xl font-bold tabular-nums">
+              <CardTitle className="font-display text-3xl font-bold tabular-nums tracking-tight text-foreground">
                 {isLoadingUi ? (
                   <span className="inline-block h-9 w-12 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-700" />
                 ) : (
@@ -564,7 +564,7 @@ export default function MonthlyFinancePage() {
         <div>
           <h2
             id="per-account-heading"
-            className="text-lg font-semibold text-zinc-900 dark:text-zinc-50"
+            className="text-lg font-semibold text-foreground"
           >
             Por cuenta de streaming
           </h2>
@@ -581,49 +581,49 @@ export default function MonthlyFinancePage() {
               <tr className="border-b border-zinc-200 bg-zinc-50/80 dark:border-zinc-800 dark:bg-zinc-900/50">
                 <th
                   scope="col"
-                  className="px-4 py-3 text-left font-semibold text-zinc-900 dark:text-zinc-50"
+                  className="px-4 py-3 text-left text-xs font-medium text-muted-foreground"
                 >
                   Cuenta
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3 text-left font-semibold text-zinc-900 dark:text-zinc-50"
+                  className="px-4 py-3 text-left text-xs font-medium text-muted-foreground"
                 >
                   Empresa
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3 text-right font-semibold text-zinc-900 dark:text-zinc-50"
+                  className="px-4 py-3 text-right text-xs font-medium text-muted-foreground"
                 >
                   Cobrado
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3 text-right font-semibold text-zinc-900 dark:text-zinc-50"
+                  className="px-4 py-3 text-right text-xs font-medium text-muted-foreground"
                 >
                   Costo memb.
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3 text-right font-semibold text-zinc-900 dark:text-zinc-50"
+                  className="px-4 py-3 text-right text-xs font-medium text-muted-foreground"
                 >
                   Resultado
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3 text-right font-semibold text-zinc-900 dark:text-zinc-50"
+                  className="px-4 py-3 text-right text-xs font-medium text-muted-foreground"
                 >
                   Pagados
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3 text-right font-semibold text-zinc-900 dark:text-zinc-50"
+                  className="px-4 py-3 text-right text-xs font-medium text-muted-foreground"
                 >
                   Pendientes
                 </th>
                 <th
                   scope="col"
-                  className="px-4 py-3 text-right font-semibold text-zinc-900 dark:text-zinc-50"
+                  className="px-4 py-3 text-right text-xs font-medium text-muted-foreground"
                 >
                   Cupos (mes)
                 </th>
