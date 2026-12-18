@@ -361,7 +361,7 @@ export default function MonthlyFinancePage() {
               size="sm"
               onClick={handleRefresh}
               disabled={loading}
-              className="gap-2"
+              className="h-9 gap-2 rounded-full border-border px-4 text-sm font-medium"
               aria-label="Actualizar datos del mes"
             >
               <RefreshCw
@@ -432,15 +432,7 @@ export default function MonthlyFinancePage() {
             </CardHeader>
           </Card>
 
-          <Card
-            className={`border-zinc-200/80 dark:border-zinc-800 sm:col-span-2 lg:col-span-1 ${
-              !isLoadingUi && netResult >= 0
-                ? "ring-1 ring-emerald-200/80 dark:ring-emerald-900/50"
-                : !isLoadingUi
-                  ? "ring-1 ring-amber-200/80 dark:ring-amber-900/40"
-                  : ""
-            }`}
-          >
+          <Card className="border-zinc-200/80 dark:border-zinc-800 sm:col-span-2 lg:col-span-1">
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between gap-2">
                 <CardDescription className="text-[13px] font-medium text-muted-foreground">
@@ -454,7 +446,7 @@ export default function MonthlyFinancePage() {
                     />
                   ) : (
                     <TrendingDown
-                      className="h-4 w-4 text-amber-600 dark:text-amber-400"
+                      className="h-4 w-4 text-red-600 dark:text-red-400"
                       aria-hidden
                     />
                   ))}
@@ -464,7 +456,7 @@ export default function MonthlyFinancePage() {
                   !isLoadingUi && netResult >= 0
                     ? "text-emerald-700 dark:text-emerald-400"
                     : !isLoadingUi
-                      ? "text-amber-800 dark:text-amber-200"
+                      ? "text-red-600 dark:text-red-400"
                       : ""
                 }`}
               >
@@ -506,7 +498,7 @@ export default function MonthlyFinancePage() {
               <CardDescription className="text-[13px] font-medium text-muted-foreground">
                 Clientes pendientes
               </CardDescription>
-              <CardTitle className="font-display text-3xl font-bold tabular-nums tracking-tight text-amber-800 dark:text-amber-200">
+              <CardTitle className="font-display text-3xl font-bold tabular-nums tracking-tight text-amber-700 dark:text-amber-400">
                 {isLoadingUi ? (
                   <span className="inline-block h-9 w-12 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-700" />
                 ) : (
@@ -578,7 +570,7 @@ export default function MonthlyFinancePage() {
         <div className="overflow-x-auto rounded-xl border border-zinc-200/80 dark:border-zinc-800">
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>
-              <tr className="border-b border-zinc-200 bg-zinc-50/80 dark:border-zinc-800 dark:bg-zinc-900/50">
+              <tr className="border-b border-border bg-muted/40">
                 <th
                   scope="col"
                   className="px-4 py-3 text-left text-xs font-medium text-muted-foreground"
@@ -655,7 +647,7 @@ export default function MonthlyFinancePage() {
                   return (
                     <tr
                       key={row.idAccount}
-                      className="border-b border-zinc-100 transition-colors hover:bg-zinc-50/80 dark:border-zinc-800/80 dark:hover:bg-zinc-900/40"
+                      className="border-b border-border transition-colors hover:bg-muted/50"
                     >
                       <td className="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-50">
                         {row.accountName}
@@ -673,7 +665,7 @@ export default function MonthlyFinancePage() {
                         className={`px-4 py-3 text-right tabular-nums font-medium ${
                           rowNet >= 0
                             ? "text-emerald-700 dark:text-emerald-400"
-                            : "text-amber-800 dark:text-amber-200"
+                            : "text-red-600 dark:text-red-400"
                         }`}
                       >
                         {formatMoney(rowNet)}

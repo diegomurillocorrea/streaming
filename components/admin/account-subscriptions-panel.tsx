@@ -115,7 +115,7 @@ export const AccountSubscriptionsPanel = ({
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-500">
             Monto registrado
           </p>
-          <p className="mt-1 font-display text-3xl font-bold tabular-nums tracking-tight text-sky-700 dark:text-sky-300">
+          <p className="mt-1 font-display text-3xl font-bold tabular-nums tracking-tight text-foreground">
             {registeredCount}
           </p>
         </div>
@@ -123,7 +123,7 @@ export const AccountSubscriptionsPanel = ({
           <p className="text-[13px] font-medium text-muted-foreground">
             Pendientes
           </p>
-          <p className="mt-1 font-display text-3xl font-bold tabular-nums tracking-tight text-amber-700 dark:text-amber-300">
+          <p className="mt-1 font-display text-3xl font-bold tabular-nums tracking-tight text-amber-700 dark:text-amber-400">
             {pendingCount}
           </p>
         </div>
@@ -137,7 +137,7 @@ export const AccountSubscriptionsPanel = ({
         </div>
       </div>
 
-      <Card className="border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60">
+      <Card className="border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60">
         <CardHeader>
           <CardTitle className="text-base">Clientes y control de pagos</CardTitle>
           <CardDescription>

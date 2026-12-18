@@ -9,17 +9,20 @@ import {
   Landmark,
   LayoutDashboard,
   Mail,
+  ChevronRight,
   Radio,
   RefreshCw,
   Users,
   Wallet,
   Link2,
 } from "lucide-react"
+import { FaWhatsapp } from "react-icons/fa"
 
 import { TableScrollArea } from "@/components/admin/table-scroll-area"
 import { TableSearchInput } from "@/components/admin/table-search-input"
 import { useAdminPeriod } from "@/components/providers/admin-period-provider"
 import { Button } from "@/components/ui/button"
+import { StatusBadge } from "@/components/ui/status-badge"
 import {
   Card,
   CardDescription,
@@ -621,7 +624,7 @@ export default function AdministrationDashboardPage() {
             size="sm"
             onClick={() => void loadStats()}
             disabled={hasMounted && loading}
-            className="gap-2"
+            className="h-9 gap-2 rounded-full border-border px-4 text-sm font-medium"
             aria-label="Actualizar métricas"
           >
             <RefreshCw
@@ -687,12 +690,15 @@ export default function AdministrationDashboardPage() {
                 >
                   Cobros pendientes (próximas fechas)
                 </h2>
-                <span
-                  className="inline-flex shrink-0 items-center rounded-full border border-brand-500/35 bg-brand-500/12 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-900 dark:border-border dark:bg-card dark:text-foreground"
+                <StatusBadge
+                  tone="neutral"
+                  className="shrink-0"
                   aria-label={`Período activo para esta tabla: ${monthLabel}`}
                 >
-                  Mes: {monthLabel}
-                </span>
+                  {monthLabel
+                    .replace(/\s+de\s+/i, " ")
+                    .replace(/^\p{L}/u, (char) => char.toUpperCase())}
+                </StatusBadge>
               </div>
               <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
                 Solo cuentas cuya empresa tiene costo de membresía configurado;
@@ -710,7 +716,7 @@ export default function AdministrationDashboardPage() {
 
         <TableScrollArea>
           <table className="w-full border-collapse text-left text-sm min-w-[max(100%,36rem)]">
-            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
+            <thead className="border-b border-border bg-muted/40">
               <tr className="text-xs font-medium text-muted-foreground">
                 <th className="px-4 py-3.5">Cliente</th>
                 <th className="px-4 py-3.5">Cuenta</th>
@@ -726,7 +732,7 @@ export default function AdministrationDashboardPage() {
                   Fecha de pago
                 </th>
                 <th className="px-4 py-3.5 text-center">
-                  Enviar notificación
+                  Notificar
                 </th>
                 <th className="px-4 py-3.5 text-right">Acción</th>
               </tr>
@@ -759,7 +765,7 @@ export default function AdministrationDashboardPage() {
                 upcomingRows.map((row) => (
                   <tr
                     key={row.id_subscription}
-                    className="border-b border-zinc-100 last:border-b-0 dark:border-border"
+                    className="border-b border-border transition-colors last:border-b-0 hover:bg-muted/50"
                   >
                     <td className="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-50">
                       {row.clientLabel}
@@ -793,10 +799,11 @@ export default function AdministrationDashboardPage() {
                           href={row.notifyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-sm font-medium text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-muted-foreground dark:focus-visible:outline-brand-400"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border px-3 text-xs font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
                           aria-label={`Enviar notificación de pago a ${row.clientLabel}`}
                         >
-                          Enviar notificación
+                          <FaWhatsapp className="h-3.5 w-3.5 text-emerald-600" aria-hidden />
+                          Notificar
                         </a>
                       ) : (
                         <span className="text-xs text-zinc-400 dark:text-zinc-500">
@@ -807,9 +814,10 @@ export default function AdministrationDashboardPage() {
                     <td className="px-4 py-3 text-right">
                       <Link
                         href={`/administration/subscriptions/${row.id_account}`}
-                        className="text-sm font-medium text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-muted-foreground dark:focus-visible:outline-brand-400"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 dark:text-brand-300"
                       >
                         Ver suscripción
+                        <ChevronRight className="h-4 w-4" aria-hidden />
                       </Link>
                     </td>
                   </tr>
@@ -855,7 +863,7 @@ export default function AdministrationDashboardPage() {
 
         <TableScrollArea>
           <table className="w-full border-collapse text-left text-sm min-w-[max(100%,36rem)]">
-            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
+            <thead className="border-b border-border bg-muted/40">
               <tr className="text-xs font-medium text-muted-foreground">
                 <th className="px-4 py-3.5">Cliente</th>
                 <th className="px-4 py-3.5">Cuenta</th>
@@ -903,7 +911,7 @@ export default function AdministrationDashboardPage() {
                 filteredProfileRows.map((row) => (
                   <tr
                     key={row.id_subscription}
-                    className="border-b border-zinc-100 last:border-b-0 dark:border-border"
+                    className="border-b border-border transition-colors last:border-b-0 hover:bg-muted/50"
                   >
                     <td className="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-50">
                       {row.clientLabel}
@@ -925,9 +933,10 @@ export default function AdministrationDashboardPage() {
                     <td className="px-4 py-3 text-right">
                       <Link
                         href={`/administration/subscriptions/${row.id_account}`}
-                        className="text-sm font-medium text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-muted-foreground dark:focus-visible:outline-brand-400"
+                        className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 dark:text-brand-300"
                       >
                         Ver suscripción
+                        <ChevronRight className="h-4 w-4" aria-hidden />
                       </Link>
                     </td>
                   </tr>

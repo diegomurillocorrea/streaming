@@ -12,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { StatusBadge } from "@/components/ui/status-badge"
 import { getMaxClients } from "@/lib/account-max-clients"
 import { accountLacksPaymentDayAndPrice } from "@/lib/account-subscriptions-access"
 import { formatRecurringPaymentDayLabel } from "@/lib/subscription-dates"
@@ -210,7 +211,7 @@ export default async function AccountSubscriptionsPage({
         </p>
         <Link
           href="/administration/accounts"
-          className="inline-flex text-sm font-medium text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-muted-foreground dark:focus-visible:outline-brand-400"
+          className="inline-flex text-sm font-medium text-brand-600 underline-offset-4 hover:text-brand-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 dark:text-brand-300"
         >
           Volver a Cuentas
         </Link>
@@ -240,7 +241,7 @@ export default async function AccountSubscriptionsPage({
         </p>
         <Link
           href="/administration/accounts"
-          className="inline-flex text-sm font-medium text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-muted-foreground dark:focus-visible:outline-brand-400"
+          className="inline-flex text-sm font-medium text-brand-600 underline-offset-4 hover:text-brand-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 dark:text-brand-300"
         >
           Ir a Cuentas
         </Link>
@@ -338,7 +339,7 @@ export default async function AccountSubscriptionsPage({
         <div className="space-y-3">
           <Link
             href="/administration/accounts"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-muted-foreground dark:focus-visible:outline-brand-400"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 underline-offset-4 hover:text-brand-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 dark:text-brand-300"
             aria-label="Volver a Cuentas"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
@@ -349,9 +350,7 @@ export default async function AccountSubscriptionsPage({
               {accountName}
             </h1>
             {serviceName !== "-" && (
-              <span className="inline-flex items-center rounded-full border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-800 dark:border-border dark:bg-card dark:text-muted-foreground">
-                {serviceName}
-              </span>
+              <StatusBadge tone="neutral">{serviceName}</StatusBadge>
             )}
           </div>
           <p className="text-[13px] font-medium text-muted-foreground">

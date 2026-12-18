@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Lock } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { StatusBadge } from "@/components/ui/status-badge"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { createClient as createBrowserClient } from "@/lib/supabase/client"
@@ -217,13 +218,13 @@ export function SubscriptionRow({
   const displayPaymentStatus = useMemo(() => {
     switch (row.status) {
       case "CONFIRMADO":
-        return { kind: "CONFIRMADO" as const, label: "CONFIRMADO" }
+        return { kind: "CONFIRMADO" as const, label: "Confirmado" }
       case "REGISTRADO":
         return { kind: "REGISTRADO" as const, label: "Sin comprobante" }
       case "NO_APLICA":
         return { kind: "NO_APLICA" as const, label: "Antes del inicio" }
       default:
-        return { kind: "PENDIENTE" as const, label: "PENDIENTE" }
+        return { kind: "PENDIENTE" as const, label: "Pendiente" }
     }
   }, [row.status])
 
@@ -716,14 +717,14 @@ export function SubscriptionRow({
     link.remove()
   }
 
-  const statusClass =
+  const statusTone =
     displayPaymentStatus.kind === "CONFIRMADO"
-      ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200"
+      ? "success"
       : displayPaymentStatus.kind === "REGISTRADO"
-        ? "bg-sky-100 text-sky-900 dark:bg-sky-900/60 dark:text-sky-100"
+        ? "neutral"
         : displayPaymentStatus.kind === "NO_APLICA"
-          ? "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
-          : "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200"
+          ? "muted"
+          : "warning"
 
   const fieldClass =
     "h-10 border-zinc-200 bg-white text-sm text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
@@ -740,7 +741,7 @@ export function SubscriptionRow({
     <article
       className={
         layout === "card"
-          ? "rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/80 sm:p-5"
+          ? "rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/80 sm:p-5"
           : ""
       }
       aria-label={`Suscripción ${index + 1}: ${clientFullName}`}
@@ -754,7 +755,7 @@ export function SubscriptionRow({
             {clientEditHref ? (
               <Link
                 href={clientEditHref}
-                className="truncate text-base font-semibold text-brand-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:text-muted-foreground"
+                className="truncate text-base font-semibold text-foreground underline-offset-4 hover:text-brand-600 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
                 aria-label={`Abrir edición de cliente: ${clientEditLabel}`}
               >
                 {clientFullName}
@@ -764,11 +765,7 @@ export function SubscriptionRow({
                 {clientFullName}
               </span>
             )}
-            <span
-              className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${statusClass}`}
-            >
-              {displayPaymentStatus.label}
-            </span>
+            <StatusBadge tone={statusTone}>{displayPaymentStatus.label}</StatusBadge>
           </div>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             Tel. {row.phone || "—"}
@@ -1026,7 +1023,7 @@ export function SubscriptionRow({
                   href={receiptPreviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="truncate text-xs font-medium text-brand-700 underline-offset-2 hover:underline dark:text-muted-foreground"
+                  className="truncate text-xs font-medium text-foreground underline-offset-4 hover:text-brand-600 hover:underline"
                 >
                   {receiptFileName}
                 </a>
