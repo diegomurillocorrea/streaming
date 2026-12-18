@@ -1,12 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Light: blanco, bordes zinc suaves, verde esmeralda como acento (referencia DAIEGO Receipts).
-   Dark: se conserva la estética esmeralda / zinc actual. */
+/* Light: blanco + cobalto. Dark: tinta + cobalto claro. Marca playin. */
 
 @theme inline {
-  --font-sans: var(--font-poppins);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-unbounded);
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
@@ -34,6 +34,23 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand-50: #EEF0FF;
+  --color-brand-100: #DFE2FF;
+  --color-brand-200: #C3C8FF;
+  --color-brand-300: #9BA4FF;
+  --color-brand-400: #6F7BFF;
+  --color-brand-500: #4A57FA;
+  --color-brand-600: #2433F0;
+  --color-brand-700: #1A26CC;
+  --color-brand-800: #1A22A3;
+  --color-brand-900: #1B2280;
+  --color-brand-950: #10144A;
+  --color-pop-400: #FF8CC0;
+  --color-pop-500: #FF5DA2;
+  --color-pop-600: #F23D8B;
+  --color-ink: #0D0F1F;
+  --color-success: #12B76A;
+  --color-warning: #F5A524;
 }
 
 @variant dark (&:where(.dark, .dark *)) {
@@ -41,47 +58,47 @@
 
 :root {
   color-scheme: light dark;
-  --radius: 0.75rem;
+  --radius: 0.875rem;
   --background: hsl(0 0% 100%);
-  --foreground: hsl(240 10% 6%);
+  --foreground: hsl(233 41% 9%);
   --card: hsl(0 0% 100%);
-  --card-foreground: hsl(240 10% 6%);
+  --card-foreground: hsl(233 41% 9%);
   --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(240 10% 6%);
-  --primary: hsl(160 84% 32%);
+  --popover-foreground: hsl(233 41% 9%);
+  --primary: hsl(236 87% 54%);
   --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(240 5% 96%);
-  --secondary-foreground: hsl(240 6% 12%);
-  --muted: hsl(240 5% 96%);
-  --muted-foreground: hsl(240 4% 46%);
-  --accent: hsl(152 65% 95%);
-  --accent-foreground: hsl(160 84% 22%);
-  --destructive: hsl(0 72% 51%);
-  --border: hsl(240 6% 90%);
-  --input: hsl(240 6% 90%);
-  --ring: hsl(160 84% 32%);
+  --secondary: hsl(233 100% 97%);
+  --secondary-foreground: hsl(233 41% 9%);
+  --muted: hsl(233 30% 96%);
+  --muted-foreground: hsl(232 16% 35%);
+  --accent: hsl(233 100% 97%);
+  --accent-foreground: hsl(236 87% 40%);
+  --destructive: hsl(358 75% 59%);
+  --border: hsl(232 33% 91%);
+  --input: hsl(232 33% 91%);
+  --ring: hsl(236 87% 54%);
 }
 
 :root.dark {
   color-scheme: dark;
-  --background: hsl(240 10% 4%);
-  --foreground: hsl(0 0% 98%);
-  --card: hsl(240 10% 6%);
-  --card-foreground: hsl(0 0% 98%);
-  --popover: hsl(240 10% 6%);
-  --popover-foreground: hsl(0 0% 98%);
-  --primary: hsl(152 82% 39%);
-  --primary-foreground: hsl(152 40% 10%);
-  --secondary: hsl(240 4% 16%);
-  --secondary-foreground: hsl(0 0% 98%);
-  --muted: hsl(240 4% 16%);
-  --muted-foreground: hsl(240 5% 65%);
-  --accent: hsl(240 4% 16%);
-  --accent-foreground: hsl(0 0% 98%);
-  --destructive: hsl(0 63% 41%);
-  --border: hsl(240 4% 18%);
-  --input: hsl(240 4% 18%);
-  --ring: hsl(152 82% 39%);
+  --background: hsl(234 37% 7%);
+  --foreground: hsl(233 33% 96%);
+  --card: hsl(233 37% 12%);
+  --card-foreground: hsl(233 33% 96%);
+  --popover: hsl(233 37% 12%);
+  --popover-foreground: hsl(233 33% 96%);
+  --primary: hsl(236 100% 68%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(233 27% 19%);
+  --secondary-foreground: hsl(233 33% 96%);
+  --muted: hsl(233 27% 19%);
+  --muted-foreground: hsl(232 20% 71%);
+  --accent: hsl(233 27% 19%);
+  --accent-foreground: hsl(233 33% 96%);
+  --destructive: hsl(358 75% 59%);
+  --border: hsl(233 27% 19%);
+  --input: hsl(233 27% 19%);
+  --ring: hsl(236 100% 68%);
 }
 
 :root.light {
@@ -97,10 +114,10 @@ html {
 }
 
 body {
-  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "rlig" 1, "calt" 1;
 }
 
 .focus-ring {
-  @apply outline-none ring-2 ring-emerald-500/50 ring-offset-2 ring-offset-white dark:ring-offset-zinc-900;
+  @apply outline-none ring-2 ring-brand-500/50 ring-offset-2 ring-offset-white dark:ring-offset-ink;
 }
