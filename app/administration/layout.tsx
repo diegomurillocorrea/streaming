@@ -3,23 +3,50 @@
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
+import {
+  Building2,
+  ChartNoAxesCombined,
+  CreditCard,
+  Landmark,
+  LayoutDashboard,
+  LogOut,
+  Mail,
+  Menu,
+  Moon,
+  Radio,
+  Sun,
+  Users,
+  X,
+} from "lucide-react"
 import { AdminPeriodToolbar } from "@/components/admin/admin-period-toolbar"
 import { PlayinLogo } from "@/components/brand/playin-logo"
 import { Footer } from "@/components/footer"
 import { useBreakpoint } from "@/hooks/use-breakpoint"
 import { useTheme } from "@/hooks/use-theme"
 import { createClient } from "@/lib/supabase/client"
+import { cn } from "@/lib/utils"
 
 const NAV_ITEMS = [
-  { href: "/administration", label: "Dashboard" },
-  { href: "/administration/monthly-finance", label: "Finanzas del mes" },
-  { href: "/administration/accounts", label: "Cuentas" },
-  { href: "/administration/clients", label: "Clientes" },
-  { href: "/administration/companies", label: "Empresas" },
-  { href: "/administration/cards", label: "Tarjetas" },
-  { href: "/administration/emails", label: "Correos" },
-  { href: "/administration/bank-accounts", label: "Cuentas bancarias" },
+  { href: "/administration", label: "Dashboard", icon: LayoutDashboard },
+  {
+    href: "/administration/monthly-finance",
+    label: "Finanzas del mes",
+    icon: ChartNoAxesCombined,
+  },
+  { href: "/administration/accounts", label: "Cuentas", icon: Radio },
+  { href: "/administration/clients", label: "Clientes", icon: Users },
+  { href: "/administration/companies", label: "Empresas", icon: Building2 },
+  { href: "/administration/cards", label: "Tarjetas", icon: CreditCard },
+  { href: "/administration/emails", label: "Correos", icon: Mail },
+  {
+    href: "/administration/bank-accounts",
+    label: "Cuentas bancarias",
+    icon: Landmark,
+  },
 ]
+
+const sidebarGhostClass =
+  "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pop-500/60"
 
 function useUserName() {
   const [userName, setUserName] = useState<string | null>(null)
@@ -58,20 +85,22 @@ function useUserName() {
 function BrandLogoLink({
   href,
   onClick,
-  size = "desktop",
+  size = 32,
+  tone = "default",
 }: {
   href: string
   onClick?: () => void
-  size?: "desktop" | "mobile"
+  size?: number
+  tone?: "default" | "onBrand" | "onDark" | "mono"
 }) {
   return (
     <Link
       href={href}
       onClick={onClick}
-      className="inline-flex items-center"
+      className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pop-500/60"
       aria-label="Playin — Inicio"
     >
-      <PlayinLogo size={size === "mobile" ? 24 : 32} />
+      <PlayinLogo tone={tone} size={size} />
     </Link>
   )
 }
@@ -82,18 +111,18 @@ function ThemeToggleButton({
   mobile?: boolean
 }) {
   const { theme, toggleTheme } = useTheme()
+  const Icon = theme === "light" ? Moon : Sun
+  const label = theme === "light" ? "Cambiar a modo oscuro" : "Cambiar a modo claro"
 
   if (mobile) {
     return (
       <button
         type="button"
         onClick={toggleTheme}
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50/80 text-zinc-700 shadow-sm transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:ring-offset-2 dark:border-zinc-600 dark:bg-zinc-800/80 dark:text-zinc-200 dark:hover:border-zinc-500 dark:hover:bg-zinc-700 dark:hover:text-white dark:focus:ring-offset-zinc-900"
-        aria-label={theme === "light" ? "Cambiar a modo oscuro" : "Cambiar a modo claro"}
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
+        aria-label={label}
       >
-        <span className="text-lg leading-none" aria-hidden>
-          {theme === "light" ? "🌙" : "☀️"}
-        </span>
+        <Icon className="h-5 w-5" aria-hidden />
       </button>
     )
   }
@@ -102,12 +131,10 @@ function ThemeToggleButton({
     <button
       type="button"
       onClick={toggleTheme}
-      className="inline-flex w-full items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50/90 px-4 py-3 text-left text-sm font-medium text-zinc-800 shadow-sm transition-all duration-200 hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:ring-offset-2 dark:border-zinc-600 dark:bg-zinc-800/90 dark:text-zinc-100 dark:hover:border-zinc-500 dark:hover:bg-zinc-700/90 dark:hover:text-white dark:focus:ring-offset-zinc-900"
-      aria-label={theme === "light" ? "Cambiar a modo oscuro" : "Cambiar a modo claro"}
+      className={sidebarGhostClass}
+      aria-label={label}
     >
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-base shadow-sm dark:bg-zinc-900 dark:shadow-none">
-        {theme === "light" ? "🌙" : "☀️"}
-      </span>
+      <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden />
       <span>{theme === "light" ? "Modo oscuro" : "Modo claro"}</span>
     </button>
   )
@@ -121,13 +148,12 @@ function BankAccountsSharePublicChrome({
   isMobile: boolean
 }) {
   return (
-    <div className="fixed inset-0 flex flex-col overflow-hidden bg-white dark:bg-zinc-950">
-      <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-zinc-200/80 bg-white/95 px-4 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/95">
+    <div className="fixed inset-0 flex flex-col overflow-hidden bg-canvas">
+      <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-canvas/90 px-4 backdrop-blur-sm">
         <BrandLogoLink
           href="/administration/bank-accounts/share"
-          size={isMobile ? "mobile" : "desktop"}
+          size={isMobile ? 24 : 32}
         />
-        {/* Icono compacto: el modo escritorio del toggle es para el sidebar ancho */}
         <ThemeToggleButton mobile />
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto">
@@ -156,9 +182,10 @@ function SignOutButton() {
     <button
       type="button"
       onClick={handleSignOut}
-      className="w-full rounded-xl px-4 py-3 text-left text-sm font-medium text-zinc-600 transition-all duration-200 hover:bg-zinc-100 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:ring-offset-2 dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-50 dark:focus:ring-offset-zinc-900"
+      className={sidebarGhostClass}
       aria-label="Cerrar sesión"
     >
+      <LogOut className="h-[18px] w-[18px] shrink-0" aria-hidden />
       Cerrar sesión
     </button>
   )
@@ -180,42 +207,48 @@ function NavContent({
   return (
     <>
       {!hideLogo && (
-        <div className="flex h-16 items-center border-b border-zinc-200/80 px-5 dark:border-zinc-800">
-          <BrandLogoLink href="/administration" onClick={onNavClick} size="desktop" />
+        <div className="flex h-16 items-center border-b border-white/10 px-5">
+          <BrandLogoLink
+            href="/administration"
+            onClick={onNavClick}
+            size={30}
+            tone="onDark"
+          />
         </div>
       )}
 
-      <nav className="flex flex-1 flex-col gap-1 p-3" role="navigation">
+      <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto p-3" role="navigation">
         {NAV_ITEMS.map((item) => {
           const isActive =
             pathname === item.href ||
             (item.href !== "/administration" && pathname.startsWith(item.href))
+          const Icon = item.icon
 
           return (
             <Link
               key={item.href}
               href={item.href}
               onClick={onNavClick}
-              className={`rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:ring-offset-2 dark:focus:ring-offset-zinc-900 ${
+              className={cn(
+                "relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pop-500/60",
                 isActive
-                  ? "bg-brand-50 text-brand-700 dark:bg-card dark:text-muted-foreground"
-                  : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-50"
-              }`}
+                  ? "bg-white/10 text-white before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-pop-500"
+                  : "text-white/65 hover:bg-white/5 hover:text-white"
+              )}
               aria-current={isActive ? "page" : undefined}
             >
+              <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden />
               {item.label}
             </Link>
           )
         })}
       </nav>
 
-      <div className="border-t border-zinc-200/80 p-3 dark:border-zinc-800">
+      <div className="border-t border-white/10 p-3">
         <AdminPeriodToolbar />
-        <div className="mt-2 flex flex-col gap-2">
+        <div className="mt-2 flex flex-col gap-1">
           {userName && (
-            <div className="rounded-xl px-4 py-2 text-sm text-zinc-500 dark:text-zinc-400">
-              <span className="block truncate">{userName}</span>
-            </div>
+            <p className="truncate px-3 text-xs text-white/50">{userName}</p>
           )}
           {!hideThemeToggle && <ThemeToggleButton />}
           <SignOutButton />
@@ -250,23 +283,23 @@ export default function AdministrationLayout({
   }
 
   return (
-    <div className="fixed inset-0 flex overflow-hidden bg-white dark:bg-zinc-950">
+    <div className="fixed inset-0 flex overflow-hidden bg-canvas">
       {isMobile && (
-        <header className="fixed left-0 right-0 top-0 z-40 flex h-14 items-center justify-between gap-3 border-b border-zinc-200/80 bg-white/95 px-4 backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/95">
-          <div className="flex items-center gap-3">
+        <header className="fixed left-0 right-0 top-0 z-40 flex h-14 items-center justify-between gap-3 border-b border-border bg-canvas/90 px-4 backdrop-blur-sm">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:ring-offset-2 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 dark:focus:ring-offset-zinc-900"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50"
               aria-label="Abrir menú"
               aria-expanded={mobileMenuOpen}
             >
-              ☰
+              <Menu className="h-5 w-5" aria-hidden />
             </button>
             <BrandLogoLink
               href="/administration"
               onClick={closeMobileMenu}
-              size="mobile"
+              size={24}
             />
           </div>
           <ThemeToggleButton mobile />
@@ -283,25 +316,24 @@ export default function AdministrationLayout({
       )}
 
       <aside
-        className={`
-          flex h-full w-64 flex-col border-r border-zinc-200/80 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:shadow-none
-          ${isMobile ? "fixed inset-y-0 left-0 z-50 transform transition-transform duration-300 ease-out" : ""}
-          ${isMobile && !mobileMenuOpen ? "-translate-x-full" : ""}
-          ${isMobile && mobileMenuOpen ? "translate-x-0 shadow-xl" : ""}
-        `}
+        className={cn(
+          "flex h-full min-h-0 w-64 shrink-0 flex-col border-r border-white/5 bg-sidebar text-white",
+          isMobile &&
+            "fixed inset-y-0 left-0 z-50 transform transition-transform duration-300 ease-out",
+          isMobile && !mobileMenuOpen && "-translate-x-full",
+          isMobile && mobileMenuOpen && "translate-x-0"
+        )}
       >
         {isMobile && (
-          <div className="flex h-14 items-center justify-between border-b border-zinc-200/80 px-4 dark:border-zinc-800">
-            <span className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
-              Menú
-            </span>
+          <div className="flex h-14 items-center justify-between border-b border-white/10 px-4">
+            <span className="text-base font-semibold text-white">Menú</span>
             <button
               type="button"
               onClick={closeMobileMenu}
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 focus:outline-none focus:ring-2 focus:ring-brand-500/50 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-white/70 transition-colors hover:bg-white/5 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pop-500/60"
               aria-label="Cerrar menú"
             >
-              ✕
+              <X className="h-5 w-5" aria-hidden />
             </button>
           </div>
         )}
