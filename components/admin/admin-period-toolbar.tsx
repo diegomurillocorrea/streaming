@@ -69,23 +69,17 @@ export const AdminPeriodToolbar = () => {
         <DialogTrigger asChild>
           <button
             type="button"
-            className={cn(
-              "relative flex w-full flex-col gap-0.5 rounded-t-2xl rounded-b-md border px-3 py-2.5 text-left",
-              "border-brand-400/55 bg-linear-to-br from-brand-600 via-brand-600 to-teal-700 text-white shadow-md",
-              "ring-1 ring-white/15 transition hover:brightness-110 focus:outline-none focus-visible:ring-2",
-              "focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-100 dark:focus-visible:ring-offset-zinc-900",
-              "dark:border-brand-500/35 dark:from-brand-800 dark:via-brand-900 dark:to-teal-950 dark:shadow-[0_12px_40px_-12px_rgba(6,78,59,0.65)]"
-            )}
+            className="relative flex w-full flex-col gap-0.5 rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2.5 text-left text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pop-500/60"
             aria-haspopup="dialog"
             aria-expanded={open}
             aria-label={`Periodo: ${monthLabel}. Abrir para cambiar mes y año`}
           >
-            <span className="pr-8 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-100/95">
+            <span className="pr-8 text-xs font-medium text-white/55">
               Periodo
             </span>
-            <span className="truncate text-sm font-semibold tabular-nums text-white">{monthLabel}</span>
+            <span className="truncate text-sm font-semibold text-white">{monthLabel}</span>
             <CalendarRange
-              className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 opacity-85"
+              className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-pop-500"
               aria-hidden
             />
           </button>
