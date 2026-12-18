@@ -59,8 +59,8 @@ export default function AdminSidebar() {
     }, [supabase])
 
     return (
-        <aside className="h-screen sticky top-0 w-[240px] min-w-[240px] flex flex-col bg-[#0b2a23] border-r border-[#0f3d35]">
-            <div className="px-4 py-5 border-b border-[#0f3d35]">
+        <aside className="h-screen sticky top-0 w-[240px] min-w-[240px] flex flex-col bg-ink border-r border-[#23263D]">
+            <div className="px-4 py-5 border-b border-[#23263D]">
                 <Link
                     href="/"
                     className="inline-flex items-center cursor-pointer"
@@ -68,7 +68,7 @@ export default function AdminSidebar() {
                 >
                     <PlayinLogo tone="onBrand" size={28} />
                 </Link>
-                <p className="text-sm text-[#d1fae5] mt-1">Administración</p>
+                <p className="text-sm text-brand-200 mt-1">Administración</p>
             </div>
 
             <nav className="flex-1 px-3 py-4 space-y-1">
@@ -81,8 +81,8 @@ export default function AdminSidebar() {
                             href={item.href}
                             className={
                                 isActive
-                                    ? "block rounded-md bg-[#0f5b49] text-white pl-2 pr-3 py-2 border-l-4 border-[#34d399]"
-                                    : "block rounded-md text-[#a7f3d0] px-3 py-2 hover:bg-[#0f3d35] hover:text-[#eafff5] transition-colors"
+                                    ? "block rounded-md bg-brand-900 text-white pl-2 pr-3 py-2 border-l-4 border-pop-500"
+                                    : "block rounded-md text-brand-200 px-3 py-2 hover:bg-[#23263D] hover:text-white transition-colors"
                             }
                         >
                             <span className="text-sm font-medium">{item.label}</span>
@@ -91,13 +91,13 @@ export default function AdminSidebar() {
                 })}
             </nav>
 
-            <div className="px-4 pb-5 pt-4 border-t border-[#0f3d35] space-y-3">
-                <div className="flex items-center gap-2 text-xs text-[#a7f3d0]">
+            <div className="px-4 pb-5 pt-4 border-t border-[#23263D] space-y-3">
+                <div className="flex items-center gap-2 text-xs text-brand-200">
                     <LuSun className="h-4 w-4" />
                     <span>Modo claro</span>
                 </div>
 
-                <p className="text-[11px] text-[#a7f3d0] break-all">
+                <p className="text-[11px] text-brand-200 break-all">
                     {userEmail ?? ""}
                 </p>
 
