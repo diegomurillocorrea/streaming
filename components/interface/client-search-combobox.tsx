@@ -199,19 +199,19 @@ export function ClientSearchCombobox({
         }
         aria-label="Buscar y elegir cliente"
         placeholder={placeholder}
-        className="h-auto min-h-9 w-full border-zinc-200 bg-white text-zinc-900 dark:border-emerald-700 dark:bg-emerald-900/90 dark:text-emerald-50 dark:placeholder:text-emerald-400/70"
+        className="h-auto min-h-9 w-full border-zinc-200 bg-white text-zinc-900 dark:border-border dark:bg-card/90 dark:text-foreground dark:placeholder:text-brand-400/70"
       />
 
       {(showList || showEmpty) && (
         <ul
           id={listboxId}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-[120] mt-1 max-h-[min(280px,var(--combobox-max-h,280px))] overflow-y-auto rounded-md border border-zinc-200 bg-white py-1 shadow-lg dark:border-emerald-700 dark:bg-emerald-950"
+          className="absolute left-0 right-0 top-full z-[120] mt-1 max-h-[min(280px,var(--combobox-max-h,280px))] overflow-y-auto rounded-md border border-zinc-200 bg-white py-1 shadow-lg dark:border-border dark:bg-card"
         >
           {showEmpty && (
             <li
               role="presentation"
-              className="px-3 py-2 text-sm text-zinc-500 dark:text-emerald-400"
+              className="px-3 py-2 text-sm text-zinc-500 dark:text-brand-400"
             >
               No hay clientes que coincidan con &quot;{inputValue.trim()}&quot;.
             </li>
@@ -227,9 +227,9 @@ export function ClientSearchCombobox({
                   role="option"
                   aria-selected={value === String(c.id_client)}
                   className={cn(
-                    "cursor-pointer px-3 py-2 text-sm text-zinc-900 outline-none transition-colors dark:text-emerald-100",
+                    "cursor-pointer px-3 py-2 text-sm text-zinc-900 outline-none transition-colors dark:text-foreground",
                     isHighlighted &&
-                      "bg-emerald-100 text-zinc-950 dark:bg-emerald-800/80 dark:text-emerald-50"
+                      "bg-brand-100 text-zinc-950 dark:bg-brand-800/80 dark:text-foreground"
                   )}
                   onMouseEnter={() => setHighlightedIndex(index)}
                   onMouseDown={(e) => {

@@ -47,12 +47,12 @@ export const CopyToClipboardButton = ({
         disabled={disabled}
         className={
           className ??
-          "h-11 w-11 shrink-0 cursor-pointer border-zinc-300 text-zinc-800 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-emerald-600 dark:text-emerald-100 dark:hover:bg-emerald-900/50"
+          "h-11 w-11 shrink-0 cursor-pointer border-zinc-300 text-zinc-800 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-brand-600 dark:text-foreground dark:hover:bg-brand-900/50"
         }
         aria-label={copied ? `${ariaLabel} (copiado)` : ariaLabel}
       >
         {copied ? (
-          <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-300" aria-hidden />
+          <Check className="h-4 w-4 text-brand-600 dark:text-muted-foreground" aria-hidden />
         ) : (
           <Copy className="h-4 w-4" aria-hidden />
         )}
@@ -69,13 +69,13 @@ export const CopyToClipboardButton = ({
       disabled={disabled}
       className={
         className ??
-        "cursor-pointer border-zinc-300 text-zinc-800 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-emerald-600 dark:text-emerald-100 dark:hover:bg-emerald-900/50"
+        "cursor-pointer border-zinc-300 text-zinc-800 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-brand-600 dark:text-foreground dark:hover:bg-brand-900/50"
       }
       aria-label={ariaLabel}
     >
       {copied ? (
         <>
-          <Check className="mr-2 h-4 w-4 text-emerald-600 dark:text-emerald-300" aria-hidden />
+          <Check className="mr-2 h-4 w-4 text-brand-600 dark:text-muted-foreground" aria-hidden />
           Copiado
         </>
       ) : (

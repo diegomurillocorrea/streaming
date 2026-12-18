@@ -338,7 +338,7 @@ export default function MonthlyFinancePage() {
       <header className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-700 dark:bg-card dark:text-muted-foreground">
               <Wallet className="h-5 w-5" aria-hidden />
             </span>
             <div>
@@ -462,7 +462,7 @@ export default function MonthlyFinancePage() {
               <CardTitle
                 className={`text-2xl font-bold tabular-nums ${
                   !isLoadingUi && netResult >= 0
-                    ? "text-emerald-700 dark:text-emerald-300"
+                    ? "text-emerald-700 dark:text-emerald-400"
                     : !isLoadingUi
                       ? "text-amber-800 dark:text-amber-200"
                       : ""
@@ -672,7 +672,7 @@ export default function MonthlyFinancePage() {
                       <td
                         className={`px-4 py-3 text-right tabular-nums font-medium ${
                           rowNet >= 0
-                            ? "text-emerald-700 dark:text-emerald-300"
+                            ? "text-emerald-700 dark:text-emerald-400"
                             : "text-amber-800 dark:text-amber-200"
                         }`}
                       >

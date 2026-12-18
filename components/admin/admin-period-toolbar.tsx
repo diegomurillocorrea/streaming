@@ -34,7 +34,7 @@ const MONTH_OPTIONS = Array.from({ length: 12 }, (_, i) => {
 
 const triggerClass = cn(
   "h-9 min-w-[10.5rem] rounded-xl border-zinc-200 bg-white text-zinc-900 shadow-xs",
-  "hover:bg-zinc-50 focus-visible:ring-emerald-500/50 dark:border-zinc-700 dark:bg-zinc-900/80",
+  "hover:bg-zinc-50 focus-visible:ring-brand-500/50 dark:border-zinc-700 dark:bg-zinc-900/80",
   "dark:text-zinc-50 dark:hover:bg-zinc-800/80"
 )
 
@@ -71,16 +71,16 @@ export const AdminPeriodToolbar = () => {
             type="button"
             className={cn(
               "relative flex w-full flex-col gap-0.5 rounded-t-2xl rounded-b-md border px-3 py-2.5 text-left",
-              "border-emerald-400/55 bg-linear-to-br from-emerald-600 via-emerald-600 to-teal-700 text-white shadow-md",
+              "border-brand-400/55 bg-linear-to-br from-brand-600 via-brand-600 to-teal-700 text-white shadow-md",
               "ring-1 ring-white/15 transition hover:brightness-110 focus:outline-none focus-visible:ring-2",
-              "focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-100 dark:focus-visible:ring-offset-zinc-900",
-              "dark:border-emerald-500/35 dark:from-emerald-800 dark:via-emerald-900 dark:to-teal-950 dark:shadow-[0_12px_40px_-12px_rgba(6,78,59,0.65)]"
+              "focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-100 dark:focus-visible:ring-offset-zinc-900",
+              "dark:border-brand-500/35 dark:from-brand-800 dark:via-brand-900 dark:to-teal-950 dark:shadow-[0_12px_40px_-12px_rgba(6,78,59,0.65)]"
             )}
             aria-haspopup="dialog"
             aria-expanded={open}
             aria-label={`Periodo: ${monthLabel}. Abrir para cambiar mes y año`}
           >
-            <span className="pr-8 text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-100/95">
+            <span className="pr-8 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-100/95">
               Periodo
             </span>
             <span className="truncate text-sm font-semibold tabular-nums text-white">{monthLabel}</span>
