@@ -337,7 +337,7 @@ Tipo de cuenta: Ahorro`;
                     />
                     <TableScrollArea>
                         <table className="w-full min-w-max border-collapse text-sm">
-                            <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
+                            <thead className="border-b border-border bg-muted/40">
                                 <tr className="text-left text-xs font-medium text-muted-foreground">
                                     <th className="py-3.5 px-4">ID</th>
                                     <th className="py-3.5 px-4">Nombre de cuenta</th>
@@ -380,7 +380,7 @@ Tipo de cuenta: Ahorro`;
                                     filteredBankAccounts.map((row) => (
                                         <tr
                                             key={row.id_bank_account}
-                                            className="border-b border-zinc-100 last:border-b-0 dark:border-border"
+                                            className="border-b border-border transition-colors last:border-b-0 hover:bg-muted/50"
                                         >
                                             <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-foreground">
                                                 {row.id_bank_account}

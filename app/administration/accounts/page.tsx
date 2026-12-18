@@ -251,7 +251,7 @@ export default function AdminAccountsPage() {
           <Button
             variant="outline"
             size="icon"
-            className="cursor-pointer border-zinc-300 hover:bg-zinc-50 dark:border-border"
+            className="h-9 w-9 cursor-pointer rounded-full border-border"
             onClick={loadData}
             disabled={hasMounted && loading}
             title="Actualizar"
@@ -296,7 +296,7 @@ export default function AdminAccountsPage() {
           />
           <TableScrollArea>
             <table className="w-full min-w-max border-collapse text-sm">
-              <thead className="sticky top-0 z-10 border-b border-zinc-200 bg-white dark:border-border dark:bg-card">
+              <thead className="border-b border-border bg-muted/40">
                 <tr className="text-left text-xs font-medium text-muted-foreground">
                   <th className="py-3.5 px-4">ID</th>
                   <th className="py-3.5 px-4">Nombre de cuenta</th>
@@ -340,7 +340,7 @@ export default function AdminAccountsPage() {
                     return (
                     <tr
                       key={acc.id_account}
-                      className="border-b border-zinc-100 last:border-b-0 dark:border-border"
+                      className="border-b border-border transition-colors last:border-b-0 hover:bg-muted/50"
                     >
                       <td className="py-3.5 px-4 align-middle text-zinc-700 dark:text-foreground">
                         {acc.id_account ?? "-"}
@@ -350,7 +350,7 @@ export default function AdminAccountsPage() {
                           canAccessAccountSubscriptionsPage(acc) ? (
                             <Link
                               href={`/administration/subscriptions/${acc.id_account}`}
-                              className="font-medium text-brand-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-muted-foreground dark:focus-visible:outline-brand-400"
+                              className="inline-flex items-center gap-1 font-medium text-brand-600 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/50 dark:text-brand-300"
                               aria-label={`Ver clientes y pagos de la cuenta ${acc.account_name}`}
                             >
                               {acc.account_name}
