@@ -1,13 +1,18 @@
-import { Geist_Mono, Poppins } from "next/font/google"
+import { Geist_Mono, Inter, Unbounded } from "next/font/google"
 
 import { AppProviders } from "@/components/providers/app-providers"
 
 import "./globals.css"
 
-const poppins = Poppins({
-  variable: "--font-poppins",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+})
+
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin"],
+  weight: ["700", "800"],
 })
 
 const geistMono = Geist_Mono({
@@ -17,17 +22,23 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: {
-    default: "DAIEGO Streaming",
-    template: "DAIEGO Streaming | %s",
+    default: "Playin",
+    template: "%s · Playin",
   },
-  description: "Aplicación de administración para gestionar DAIEGO Streaming",
+  description:
+    "Panel de administración de Playin: cuentas, clientes, suscripciones y pagos.",
+  applicationName: "Playin",
+}
+
+export const viewport = {
+  themeColor: "#2433F0",
 }
 
 export default function RootLayout({ children }) {
   return (
     <html lang="es">
       <body
-        className={`${poppins.variable} ${geistMono.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
+        className={`${inter.variable} ${unbounded.variable} ${geistMono.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
       >
         <AppProviders>{children}</AppProviders>
       </body>
