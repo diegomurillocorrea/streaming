@@ -117,7 +117,7 @@ export function AddClientButton({
       <Button
         size="sm"
         variant="outline"
-        className="cursor-pointer border-zinc-300 text-xs hover:bg-zinc-50 dark:border-emerald-400/60"
+        className="cursor-pointer border-zinc-300 text-xs hover:bg-zinc-50 dark:border-border"
         onClick={() => handleOpenChange(true)}
         disabled={!hasClients || atCapacity}
         title={
@@ -129,12 +129,12 @@ export function AddClientButton({
       </Button>
 
       <Dialog open={open} onOpenChange={handleOpenChange}>
-        <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-50">
+        <DialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-foreground">
           <DialogHeader>
             <DialogTitle className="text-base">
               Agregar cliente a esta cuenta
             </DialogTitle>
-            <DialogDescription className="text-xs text-zinc-600 dark:text-emerald-300">
+            <DialogDescription className="text-xs text-zinc-600 dark:text-muted-foreground">
               Busca por nombre, apellido, teléfono o correo, o elige un cliente de la lista.
               Puedes vincular el mismo cliente más de una vez. Máximo {maxClients}{" "}
               suscripción{maxClients === 1 ? "" : "es"} por cuenta ({currentCount}/
@@ -148,7 +148,7 @@ export function AddClientButton({
             </Label>
             {!hasClients ? (
               <p
-                className="rounded-md border border-dashed border-zinc-200 px-3 py-2 text-sm text-zinc-500 dark:border-emerald-800 dark:text-emerald-300"
+                className="rounded-md border border-dashed border-zinc-200 px-3 py-2 text-sm text-zinc-500 dark:border-border dark:text-muted-foreground"
                 role="status"
               >
                 No hay clientes registrados. Crea clientes en Administración → Clientes.
@@ -183,7 +183,7 @@ export function AddClientButton({
             </Button>
             <Button
               size="sm"
-              className="cursor-pointer bg-emerald-600 text-white hover:bg-emerald-700"
+              className="cursor-pointer bg-brand-600 text-white hover:bg-brand-700"
               onClick={handleCreate}
               disabled={loading || !selectedClientId || !hasClients || atCapacity}
             >

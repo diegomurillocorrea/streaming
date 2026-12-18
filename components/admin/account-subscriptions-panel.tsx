@@ -79,10 +79,10 @@ export const AccountSubscriptionsPanel = ({
     <>
       <div
         role="status"
-        className="rounded-xl border border-emerald-200/80 bg-emerald-50/90 px-4 py-3 text-sm text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100"
+        className="rounded-xl border border-brand-200/80 bg-brand-50/90 px-4 py-3 text-sm text-brand-950 dark:border-border dark:bg-card/40 dark:text-foreground"
       >
         <p className="font-semibold">Viendo {monthLabel}</p>
-        <p className="mt-1 text-emerald-900/90 dark:text-emerald-200">
+        <p className="mt-1 text-brand-900/90 dark:text-muted-foreground">
           El período restante y el estado se calculan por cobertura prepaga. Cambia
           el Periodo en el menú lateral para revisar otro mes.
         </p>
@@ -104,7 +104,7 @@ export const AccountSubscriptionsPanel = ({
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-500">
             Monto + comprobante
           </p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums text-emerald-700 dark:text-emerald-300">
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
             {confirmedCount}
           </p>
         </div>

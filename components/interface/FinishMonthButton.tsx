@@ -51,7 +51,7 @@ export function FinishMonthButton({ accountId }: FinishMonthButtonProps) {
     <>
       <Button
         size="sm"
-        className="cursor-pointer bg-emerald-600 text-white hover:bg-emerald-700"
+        className="cursor-pointer bg-brand-600 text-white hover:bg-brand-700"
         onClick={() => {
           setActionError(null)
           setOpen(true)
@@ -61,10 +61,10 @@ export function FinishMonthButton({ accountId }: FinishMonthButtonProps) {
       </Button>
 
       <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-50">
+        <AlertDialogContent className="border-zinc-200 bg-white text-zinc-900 dark:bg-card dark:border-border dark:text-foreground">
           <AlertDialogHeader>
             <AlertDialogTitle>Cerrar mes actual</AlertDialogTitle>
-            <AlertDialogDescription className="text-xs text-zinc-600 dark:text-emerald-300">
+            <AlertDialogDescription className="text-xs text-zinc-600 dark:text-muted-foreground">
               Esto moverá todas las suscripciones de esta cuenta al siguiente
               período. La{" "}
               <span className="font-semibold">fecha de inicio del servicio</span>{" "}
@@ -91,7 +91,7 @@ export function FinishMonthButton({ accountId }: FinishMonthButtonProps) {
               Cancelar
             </AlertDialogCancel>
             <AlertDialogAction
-              className="cursor-pointer bg-emerald-600 text-white hover:bg-emerald-700"
+              className="cursor-pointer bg-brand-600 text-white hover:bg-brand-700"
               onClick={(e) => {
                 e.preventDefault()
                 void handleFinishMonth()
