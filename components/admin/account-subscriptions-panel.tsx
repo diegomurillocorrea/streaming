@@ -38,6 +38,10 @@ type AccountSubscriptionsPanelProps = {
   bankAccounts: BankAccountOption[]
   accountPrice: number | null
   pinIncluded: boolean
+  /** Nombre del servicio (compañía) o de la cuenta, para WhatsApp. */
+  serviceLabel: string
+  /** Contraseña de la cuenta (streaming), para el aviso por WhatsApp. */
+  accountPassword: string
 }
 
 export const AccountSubscriptionsPanel = ({
@@ -48,6 +52,8 @@ export const AccountSubscriptionsPanel = ({
   bankAccounts,
   accountPrice,
   pinIncluded,
+  serviceLabel,
+  accountPassword,
 }: AccountSubscriptionsPanelProps) => {
   const { htmlMonth, monthLabel } = useAdminPeriod()
 
@@ -154,6 +160,8 @@ export const AccountSubscriptionsPanel = ({
             bankAccounts={bankAccounts}
             accountPrice={accountPrice}
             pinIncluded={pinIncluded}
+            serviceLabel={serviceLabel}
+            accountPassword={accountPassword}
           />
         </CardContent>
       </Card>

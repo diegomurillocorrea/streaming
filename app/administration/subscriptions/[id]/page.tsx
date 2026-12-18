@@ -1,10 +1,20 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
 import { createClient as createServerClient } from "@/utils/supabase/server"
 import { AccountSubscriptionsPanel } from "@/components/admin/account-subscriptions-panel"
+import { EditAccountButton } from "@/components/admin/edit-account-button"
 import { CopyAccountCredentialsButton } from "@/components/interface/copy-account-credentials-button"
+import { CopyToClipboardButton } from "@/components/interface/copy-to-clipboard-button"
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import { getMaxClients } from "@/lib/account-max-clients"
 import { accountLacksPaymentDayAndPrice } from "@/lib/account-subscriptions-access"
+import { formatRecurringPaymentDayLabel } from "@/lib/subscription-dates"
 import type { SubscriptionPayloadRow } from "@/lib/build-subscription-table-rows"
 
 interface AccountSubscriptionsPageProps {
@@ -45,16 +55,6 @@ export async function generateMetadata({
     data.account_name?.trim() || `Cuenta ${accountId}`
 
   return { title: accountLabel }
-}
-
-function formatHeaderDate(dateStr: string | null | undefined) {
-  if (!dateStr) return "-"
-  const d = new Date(dateStr)
-  return new Intl.DateTimeFormat("es", {
-    year: "numeric",
-    month: "short",
-    day: "2-digit",
-  }).format(d)
 }
 
 export default async function AccountSubscriptionsPage({
@@ -104,6 +104,8 @@ export default async function AccountSubscriptionsPage({
     { data: accountData, error: accountError },
     { data: clientsList },
     { data: bankAccounts },
+    { data: companiesList },
+    { data: emailsList },
   ] = await Promise.all([
     supabase
       .from("subscriptions")
@@ -160,6 +162,8 @@ export default async function AccountSubscriptionsPage({
       .select(
         `
         id_account,
+        id_company,
+        id_email,
         account_name,
         password,
         payment_date,
@@ -182,6 +186,16 @@ export default async function AccountSubscriptionsPage({
       .from("bank_accounts")
       .select("id_bank_account, bank_name")
       .order("id_bank_account", { ascending: true }),
+
+    supabase
+      .from("companies")
+      .select("id_company, company_name, membership_monthly_cost")
+      .order("company_name", { ascending: true }),
+
+    supabase
+      .from("emails")
+      .select("id_email, email_address")
+      .order("email_address", { ascending: true }),
   ])
 
   if (accountError || !accountData) {
@@ -283,69 +297,176 @@ export default async function AccountSubscriptionsPage({
 
   const subscriptionsPayload = list as SubscriptionPayloadRow[]
 
+  const canCopyEmail = accountEmail.trim() !== "" && accountEmail !== "-"
+  const canCopyPassword = accountPassword.trim() !== ""
+  const passwordDisplay = canCopyPassword ? accountPassword : "—"
+
+  const editAccount = {
+    id_account: accountInfo.id_account as number,
+    account_name: accountInfo.account_name ?? null,
+    id_company: accountInfo.id_company ?? null,
+    id_email: accountInfo.id_email ?? null,
+    password: accountInfo.password ?? null,
+    payment_date: accountInfo.payment_date ?? null,
+    account_price_by_client:
+      accountInfo.account_price_by_client !== null &&
+      accountInfo.account_price_by_client !== undefined
+        ? Number(accountInfo.account_price_by_client)
+        : null,
+    pin_included: pinIncluded,
+    max_clients: maxClients,
+  }
+
+  const companiesOptions = (companiesList ?? []).map((c) => ({
+    id_company: c.id_company,
+    company_name: c.company_name,
+    membership_monthly_cost:
+      c.membership_monthly_cost !== null &&
+      c.membership_monthly_cost !== undefined
+        ? Number(c.membership_monthly_cost)
+        : null,
+  }))
+
+  const emailsOptions = (emailsList ?? []).map((e) => ({
+    id_email: e.id_email,
+    email_address: e.email_address,
+  }))
+
   return (
     <main className="mx-auto space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-emerald-300">
-            Subscripcion
-          </p>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-emerald-50 md:text-3xl">
-            {accountName}
-          </h1>
-          <div className="space-y-1 text-sm text-zinc-600 dark:text-emerald-200">
-            <p>
-              <span className="text-zinc-500 dark:text-emerald-400">Servicio:</span>{" "}
-              <span className="font-medium text-zinc-900 dark:text-emerald-50">
+        <div className="space-y-3">
+          <Link
+            href="/administration/accounts"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:text-emerald-300 dark:focus-visible:outline-emerald-400"
+            aria-label="Volver a Cuentas"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            Cuentas
+          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-emerald-50 md:text-3xl">
+              {accountName}
+            </h1>
+            {serviceName !== "-" && (
+              <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:border-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-200">
                 {serviceName}
               </span>
-            </p>
-            <p>
-              <span className="text-zinc-500 dark:text-emerald-400">Correo de la cuenta:</span>{" "}
-              <span className="font-medium break-all text-zinc-900 dark:text-emerald-50">
-                {accountEmail}
-              </span>
-            </p>
-            <p>
-              <span className="text-zinc-500 dark:text-emerald-400">Contraseña:</span>{" "}
-              <span className="font-mono text-sm font-medium break-all text-zinc-900 dark:text-emerald-50">
-                {accountPassword.trim() !== "" ? accountPassword : "—"}
-              </span>
-            </p>
+            )}
+          </div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-emerald-300">
+            Suscripción
+          </p>
+        </div>
+        <EditAccountButton
+          account={editAccount}
+          companies={companiesOptions}
+          emails={emailsOptions}
+        />
+      </header>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card className="border border-zinc-200 bg-white shadow-sm dark:border-emerald-800 dark:bg-emerald-900/60">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base text-zinc-900 dark:text-emerald-50">
+              Credenciales
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <dl className="space-y-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 space-y-1">
+                  <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-emerald-400">
+                    Correo
+                  </dt>
+                  <dd className="break-all text-sm font-medium text-zinc-900 dark:text-emerald-50">
+                    {accountEmail}
+                  </dd>
+                </div>
+                <CopyToClipboardButton
+                  text={canCopyEmail ? accountEmail : ""}
+                  label="Copiar correo"
+                  ariaLabel="Copiar correo"
+                  iconOnly
+                  disabled={!canCopyEmail}
+                />
+              </div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 space-y-1">
+                  <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-emerald-400">
+                    Contraseña
+                  </dt>
+                  <dd className="break-all font-mono text-sm font-medium text-zinc-900 dark:text-emerald-50">
+                    {passwordDisplay}
+                  </dd>
+                </div>
+                <CopyToClipboardButton
+                  text={canCopyPassword ? accountPassword : ""}
+                  label="Copiar contraseña"
+                  ariaLabel="Copiar contraseña"
+                  iconOnly
+                  disabled={!canCopyPassword}
+                />
+              </div>
+            </dl>
             <CopyAccountCredentialsButton
               email={accountEmail}
               password={accountPassword}
             />
-            {accountPaymentDay && (
-              <p className="text-xs">
-                <span className="text-zinc-500 dark:text-emerald-400">Día de pago:</span>{" "}
-                {formatHeaderDate(accountPaymentDay)}
-              </p>
-            )}
-            {accountCost !== null && !Number.isNaN(accountCost) && (
-              <p className="text-xs">
-                <span className="text-zinc-500 dark:text-emerald-400">
-                  Costo membresía (compra mensual):
-                </span>{" "}
-                <span className="font-medium text-zinc-900 dark:text-emerald-50">
-                  ${accountCost.toFixed(2)}
-                </span>
-              </p>
-            )}
-            {accountPrice !== null && !Number.isNaN(accountPrice) && (
-              <p className="text-xs">
-                <span className="text-zinc-500 dark:text-emerald-400">Precio al cliente:</span>{" "}
-                <span className="font-medium text-zinc-900 dark:text-emerald-50">
-                  ${accountPrice.toFixed(2)}
-                </span>{" "}
-                <span className="text-zinc-400 dark:text-zinc-500">
-                  (umbral del prepago: precio × meses cubiertos)
-                </span>
-              </p>
-            )}
-          </div>
-        </div>
-      </header>
+          </CardContent>
+        </Card>
+
+        <Card className="border border-zinc-200 bg-white shadow-sm dark:border-emerald-800 dark:bg-emerald-900/60">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-base text-zinc-900 dark:text-emerald-50">
+              Facturación
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <dl className="space-y-3">
+              <div className="space-y-1">
+                <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-emerald-400">
+                  Fecha de pago
+                </dt>
+                <dd className="text-sm font-medium text-zinc-900 dark:text-emerald-50">
+                  {formatRecurringPaymentDayLabel(accountPaymentDay) ?? "—"}
+                </dd>
+              </div>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-emerald-400">
+                  Costo membresía (mensual)
+                </dt>
+                <dd className="text-sm font-medium text-zinc-900 dark:text-emerald-50">
+                  {accountCost !== null && !Number.isNaN(accountCost)
+                    ? `$${accountCost.toFixed(2)}`
+                    : "—"}
+                </dd>
+              </div>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-emerald-400">
+                  Precio al cliente
+                </dt>
+                <dd className="text-sm font-medium text-zinc-900 dark:text-emerald-50">
+                  {accountPrice !== null && !Number.isNaN(accountPrice)
+                    ? `$${accountPrice.toFixed(2)}`
+                    : "—"}
+                </dd>
+                <p className="text-xs text-zinc-400 dark:text-zinc-500">
+                  Umbral del prepago: precio × meses cubiertos
+                </p>
+              </div>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-emerald-400">
+                  Cupos máximos
+                </dt>
+                <dd className="text-sm font-medium tabular-nums text-zinc-900 dark:text-emerald-50">
+                  {maxClients}
+                </dd>
+              </div>
+            </dl>
+          </CardContent>
+        </Card>
+      </div>
 
       <AccountSubscriptionsPanel
         accountId={accountId}
@@ -366,7 +487,14 @@ export default async function AccountSubscriptionsPage({
         }))}
         accountPrice={accountPrice}
         pinIncluded={pinIncluded}
+        serviceLabel={
+          serviceName.trim() !== "" && serviceName !== "-"
+            ? serviceName
+            : accountName
+        }
+        accountPassword={accountPassword}
       />
     </main>
   )
 }
+

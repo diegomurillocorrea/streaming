@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
+import { Lock } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { createClient as createBrowserClient } from "@/lib/supabase/client"
@@ -34,6 +36,55 @@ import { DeleteSubscriptionButton } from "./DeleteSubscriptionButton"
 
 const BANK_NONE = "__none__"
 
+const digitsOnlyPhone = (value: string): string => value.replace(/\D/g, "")
+
+/** Code points (no literal emoji in source): avoids broken handoff to WhatsApp. */
+const WA_EMOJI = {
+  wave: String.fromCodePoint(0x1f44b),
+  lock: String.fromCodePoint(0x1f510),
+  sparkles: String.fromCodePoint(0x2728),
+} as const
+
+const buildWhatsAppPasswordUrl = (input: {
+  phoneRaw: string
+  clientName: string
+  serviceLabel: string
+  password: string
+}): string | null => {
+  const digits = digitsOnlyPhone(input.phoneRaw)
+  if (digits.length < 8) return null
+
+  const waDigits = digits.length === 8 ? `503${digits}` : digits
+  const nombre =
+    input.clientName.trim() !== "" && input.clientName !== "—"
+      ? input.clientName.trim()
+      : "cliente"
+  const message = [
+    `${WA_EMOJI.wave} Hola ${nombre}`,
+    "",
+    `${WA_EMOJI.lock} Se acaba de cambiar la contraseña de ${input.serviceLabel}`,
+    "",
+    `${WA_EMOJI.sparkles} Ahora es esta:`,
+    "```",
+    input.password,
+    "```",
+  ].join("\n")
+
+  // api.whatsapp.com keeps UTF-8 better than wa.me → desktop app handoff
+  return `https://api.whatsapp.com/send?phone=${waDigits}&text=${encodeURIComponent(message)}`
+}
+
+const WhatsAppIcon = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+    aria-hidden
+  >
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+  </svg>
+)
+
 type BankAccountOption = {
   id_bank_account: number
   bank_name: string
@@ -50,6 +101,8 @@ type SubscriptionRowProps = {
   showPinColumn?: boolean
   /** Layout en tarjeta (lista) vs celda de tabla legacy. */
   layout?: "card" | "table"
+  serviceLabel: string
+  accountPassword: string
 }
 
 export function SubscriptionRow({
@@ -61,6 +114,8 @@ export function SubscriptionRow({
   accountPrice,
   showPinColumn = true,
   layout = "card",
+  serviceLabel,
+  accountPassword,
 }: SubscriptionRowProps) {
   const supabase = createBrowserClient()
   const router = useRouter()
@@ -633,6 +688,34 @@ export function SubscriptionRow({
   const clientEditLabel =
     `${row.firstName ?? ""} ${row.lastName ?? ""}`.trim() || "Cliente"
 
+  const hasAccountPassword = accountPassword.trim() !== ""
+  const whatsappUrl = hasAccountPassword
+    ? buildWhatsAppPasswordUrl({
+        phoneRaw: row.phone || "",
+        clientName: clientFullName,
+        serviceLabel,
+        password: accountPassword.trim(),
+      })
+    : null
+  const whatsappDisabled = !whatsappUrl
+  const whatsappTooltip = !hasAccountPassword
+    ? "Esta cuenta no tiene contraseña"
+    : whatsappDisabled
+      ? "Este cliente no tiene un teléfono válido para WhatsApp"
+      : `Enviar contraseña a ${clientEditLabel}`
+
+  const handleSendPasswordWhatsapp = () => {
+    if (!whatsappUrl) return
+    // Anchor click preserves UTF-8 better than window.open(..., "noopener")
+    const link = document.createElement("a")
+    link.href = whatsappUrl
+    link.target = "_blank"
+    link.rel = "noopener noreferrer"
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+  }
+
   const statusClass =
     displayPaymentStatus.kind === "CONFIRMADO"
       ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200"
@@ -696,7 +779,29 @@ export function SubscriptionRow({
             ) : null}
           </p>
         </div>
-        <DeleteSubscriptionButton subscriptionId={row.id_subscription} />
+        <div className="flex items-center gap-2">
+          <div className="group relative">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-8 gap-1 px-2 border-emerald-200 text-emerald-600 hover:bg-emerald-50 dark:border-emerald-500/60 dark:text-emerald-400 dark:hover:bg-emerald-500/10"
+              aria-label={whatsappTooltip}
+              disabled={whatsappDisabled}
+              onClick={handleSendPasswordWhatsapp}
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              <Lock className="h-3.5 w-3.5" aria-hidden />
+            </Button>
+            <span
+              role="tooltip"
+              className="pointer-events-none absolute right-0 bottom-full z-20 mb-2 hidden whitespace-nowrap rounded-md bg-zinc-900 px-2 py-1 text-xs font-medium text-white shadow-sm group-hover:block group-focus-within:block dark:bg-zinc-100 dark:text-zinc-900"
+            >
+              {whatsappTooltip}
+            </span>
+          </div>
+          <DeleteSubscriptionButton subscriptionId={row.id_subscription} />
+        </div>
       </div>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

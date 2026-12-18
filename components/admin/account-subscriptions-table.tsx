@@ -41,6 +41,8 @@ type AccountSubscriptionsTableProps = {
   accountPrice: number | null
   /** Viene de `accounts.pin_included`: mostrar columna PIN */
   pinIncluded: boolean
+  serviceLabel: string
+  accountPassword: string
 }
 
 export function AccountSubscriptionsTable({
@@ -54,6 +56,8 @@ export function AccountSubscriptionsTable({
   bankAccounts,
   accountPrice,
   pinIncluded,
+  serviceLabel,
+  accountPassword,
 }: AccountSubscriptionsTableProps) {
   const [searchQuery, setSearchQuery] = useState("")
 
@@ -103,6 +107,8 @@ export function AccountSubscriptionsTable({
               accountPrice={accountPrice}
               showPinColumn={pinIncluded}
               layout="card"
+              serviceLabel={serviceLabel}
+              accountPassword={accountPassword}
             />
           </li>
         ))}

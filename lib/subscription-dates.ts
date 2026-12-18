@@ -179,6 +179,15 @@ export function paymentDayOfMonthFromAccountDate(
   return dd
 }
 
+/** Día recurrente de cobro, p. ej. «11 del mes» (sin mes ni año concretos). */
+export function formatRecurringPaymentDayLabel(
+  accountPaymentDate: string | null | undefined
+): string | null {
+  const day = paymentDayOfMonthFromAccountDate(accountPaymentDate)
+  if (day === null) return null
+  return `${day} del mes`
+}
+
 /**
  * Igual que «Próximo pago» / «Próximo ciclo» en el panel: siguiente cobro a partir de
  * `service_start_date` y `period_in_months`.
